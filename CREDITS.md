@@ -9,19 +9,19 @@
 
 Шрифты используются для всего интерфейса, вывесок, логотипа и иконки. Кириллица поддерживается обоими шрифтами.
 
-## Графика (собственная, без сторонних изображений)
+## Графика (создана специально для проекта)
 
-Вся графика в папках `art/` и `art-source/` нарисована специально для этого проекта **в Adobe Photoshop 2021**. Сторонние картинки, фотографии, спрайты и готовые кисти не использовались.
+Вся графика в `art/` создана для «Хачапури Цицила». Исходные силуэты, композиции и персонажи — собственная графика первой версии игры (сохранена в истории Git до v1.1.0). В версии **v1.1.0** все 79 игровых PNG перерисованы в тёплом живописном стиле; согласованный образец стиля — [art-source/photoshop/out/example_one.png](art-source/photoshop/out/example_one.png).
 
-Новый стиль «Тифлисские открытки» создаётся только средствами Photoshop: слои, выделения, заливки, обтравочные маски, мягкие растушёвки, родные фильтры (Add Noise, Clouds) и экспорт PNG. Автоматизация рисования ведётся JSX-скриптами, которые выполняются внутри Photoshop:
+Итоговые иллюстрации получены локальным пайплайном **Stable Diffusion 1.5 (img2img)** без внешних API, платных сервисов и чужих ключей, затем доработаны в **Python/Pillow**:
 
-- [art-source/photoshop/ps_lib.jsx](art-source/photoshop/ps_lib.jsx) — библиотека слоёв, заливок, тонких линий и текста;
-- [art-source/photoshop/ps_style.jsx](art-source/photoshop/ps_style.jsx) — палитра стиля;
-- [art-source/photoshop/ps_gia.jsx](art-source/photoshop/ps_gia.jsx), [ps_tamara.jsx](art-source/photoshop/ps_tamara.jsx) — персонажи;
-- [art-source/photoshop/ps_food.jsx](art-source/photoshop/ps_food.jsx) — хинкали и хачапури по-аджарски;
-- [art-source/photoshop/ps_interior.jsx](art-source/photoshop/ps_interior.jsx) — уголок зала с кошечкой Цицилой;
-- [art-source/photoshop/ps_card.jsx](art-source/photoshop/ps_card.jsx) — сборка согласовательных листов;
-- [art-source/photoshop/out](art-source/photoshop/out) — многослойные `.psd`-исходники и экспортированные `.png`.
+- базовая модель **DreamShaper 8** (Lykon) — <https://huggingface.co/Lykon/dreamshaper-8>, лицензия **CreativeML OpenRAIL-M** (наследует ограничения runwayml/stable-diffusion-v1-5);
+- ускоряющий адаптер **LCM-LoRA SDv1.5** (latent-consistency) — <https://huggingface.co/latent-consistency/lcm-lora-sdv1-5>, лицензия **OpenRAIL++**;
+- **diffusers 0.32.2**, **transformers 4.46.3**, **accelerate 1.2.1**, **peft 0.13.2**, **PyTorch 2.5.1+cu124**, **Compel 2.0.2** (MIT, Damian Stewart), **Pillow**, **numpy**.
+
+Веса моделей локальные и в репозиторий не входят. Скрипты генерации, промпты, seed'ы и манифест всех 74 сгенерированных изображений — в [art-source/ai-pipeline](art-source/ai-pipeline); заголовок, заставка и производные иконки собираются там же скриптами на Python. Стилевой референс для согласования предоставлен заказчиком; его файл в репозиторий не включён.
+
+Ранние исходники и образцы стиля выполнены в **Adobe Photoshop 2021** (JSX-скрипты, слои, маски, PSD): [art-source/photoshop](art-source/photoshop) — `ps_lib.jsx`, `ps_style.jsx`, `ps_gia.jsx`, `ps_tamara.jsx`, `ps_food.jsx`, `ps_interior.jsx`, `ps_card.jsx` и многослойные `.psd` в `out/`. В игровой поставке v1.1.0 используется графика из `art-source/ai-pipeline`.
 
 ## Звук и музыка (собственные, без сторонних сэмплов)
 
@@ -30,7 +30,8 @@
 ## Движок и инструменты (не входят в поставку как ассеты)
 
 - **Godot Engine 4.7.2** — MIT License, © Godot Engine contributors.
-- **Adobe Photoshop 2021** — среда рисования всей графики (не входит в APK).
+- **Adobe Photoshop 2021** — ранние исходники и образцы стиля (не входит в APK).
+- **Stable Diffusion 1.5 (DreamShaper 8 + LCM-LoRA), diffusers, transformers, PyTorch, Compel, Pillow, numpy** — локальная генерация и постобработка итоговой графики (не входят в APK).
 - **Python 3.10**, **numpy** — синтез звука (не поставляются в APK).
 - **Eclipse Temurin JDK 17**, **Android SDK Command-line Tools, Build-Tools 36.0.0, Platform-Tools, Android 35/36** — инструменты сборки APK.
 - **GitHub CLI (gh)** — вспомогательный инструмент публикации.

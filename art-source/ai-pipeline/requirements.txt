@@ -1,0 +1,14 @@
+# Python 3.10, Windows; install PyTorch first:
+#   pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu124
+# then:
+torch==2.5.1+cu124
+diffusers==0.32.2
+transformers==4.46.3
+huggingface_hub==0.26.2
+tokenizers==0.20.3
+accelerate==1.2.1
+peft==0.13.2
+compel==2.0.2
+safetensors==0.8.0
+numpy==2.2.6
+Pillow==12.3.0

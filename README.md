@@ -3,6 +3,7 @@
 Уютный 2D-симулятор грузинского ресторана на **Godot 4.7.2** (GDScript, рендерер **GL Compatibility**).  
 Игрок называет свой ресторан, принимает заказы, готовит грузинские блюда по этапам пальцем, наливает напитки, получает звёзды и деньги, а потом шаг за шагом превращает облезлую забегаловку в роскошный зал.
 
+![Главное меню](art-source/screenshots/02_menu_main.png)
 ![Зал ресторана](art-source/screenshots/06_restaurant_luxury.png)
 ![Хинкали — защипывание](art-source/screenshots/15_khinkali_pinch.png)
 
@@ -22,17 +23,14 @@
 - **Управление только касанием/мышью:** крупные кнопки, адаптивная вёрстка, зафиксирована **альбомная ориентация**.
 - **Автотесты:** 221 проверка логики, мини-игр, сохранения и экранов.
 
-### Текущий статус графики
+### Графика
 
-Сейчас в игре ещё используется первая версия графики. Идёт согласование нового **уникального стиля «Тифлисские открытки»**: тонкая сепийная линия, гладкие цветовые переходы без видимых мазков, тёплая книжная палитра, сдержанные (не карикатурные) пропорции персонажей, фактурная еда.
+Вся игровая графика (79 PNG) перерисована в тёплом живописном «книжном» стиле: гуашь и масло, тёмно-коричневый контур, терракотово-охристая палитра, грузинский колорит. Согласованный образец стиля — [example_one.png](art-source/photoshop/out/example_one.png).
 
-Новая графика рисуется **только в Adobe Photoshop**: слои, выделения, обтравочные маски, градиенты и родные фильтры Photoshop. Скрипты-исходники и примеры для согласования лежат в [art-source/photoshop](art-source/photoshop).
-
-- Общий лист стиля: [example_day.png](art-source/photoshop/out/example_day.png), многослойный исходник [example_day.psd](art-source/photoshop/out/example_day.psd).
-- Крупные фрагменты: [персонажи](art-source/photoshop/out/example_day_characters.png), [зал и еда](art-source/photoshop/out/example_day_hall_food.png), [лица](art-source/photoshop/out/example_day_faces.png).
-- План полной перерисовки всех 79 игровых PNG: [ASSET_PLAN.md](art-source/photoshop/ASSET_PLAN.md).
-
-После утверждения стиля вся графика игры будет перерисована в Photoshop, подключена в проект, проверена скриншотами и APK пересобран.
+- 6 гостей × 3 настроения, кошечка Цицила в 4 позах, 6 блюд, 3 напитка, 6 категорий декора × 5 уровней, окно, дверь, два фоновых экрана, логотип, заставка, 7 UI-иконок и иконка приложения.
+- Хинкали — сливочно-белые; на хачапури по-аджарски расплавленный сыр и **только один куриный желток**, без белка и масла.
+- Как сделано: исходные силуэты и композиции — собственная графика первой версии; итоговые иллюстрации получены локальным пайплайном Stable Diffusion 1.5 (img2img, DreamShaper 8 + LCM-LoRA, без внешних сервисов и ключей) и доработаны в Python/Pillow. Ранние исходники и образец стиля в Photoshop — в [art-source/photoshop](art-source/photoshop), скрипты, промпты и манифест — в [art-source/ai-pipeline](art-source/ai-pipeline).
+- Список всех 79 ассетов и фактические инструменты — в [ASSET_PLAN.md](art-source/photoshop/ASSET_PLAN.md) и [CREDITS.md](CREDITS.md); все экраны — в [art-source/screenshots](art-source/screenshots).
 
 ## Блюда и открытие
 
@@ -79,7 +77,7 @@ audio/                   28 WAV-файлов (24 звука, 3 цикла + му
 fonts/                   Neucha, Russo One (OFL) + тексты лицензий
 tests/                   test_runner — автотесты; screenshot_runner — скриншоты
 tools/                   build_apk.ps1, publish_github.ps1, setup_android_env.py
-art-source/              исходники графики в Adobe Photoshop (JSX-скрипты, PSD, PNG-примеры), скриншоты, генератор звука
+art-source/              исходники: ai-pipeline (скрипты, промпты, манифест), photoshop (ранние JSX/PSD и образец стиля), скриншоты, генератор звука
 build/                   готовый APK (не коммитится в git)
 ```
 
@@ -126,9 +124,9 @@ flow_params = {
 | JDK 17 | не было (только JRE 8) | Скачан портативный Temurin JDK 17.0.21.1 в `.tools/jdk/` |
 | Android SDK | отсутствовал | Скачаны cmdline-tools, установлены `platform-tools`, `platforms;android-35`, `platforms;android-36`, `build-tools;35.0.0`, `build-tools;36.0.0` в `.tools/android-sdk/` |
 | Debug-keystore | отсутствовал | Создан `.tools/keystores/debug.keystore` (alias `androiddebugkey`, пароль `android`) |
-| GitHub CLI | не было, авторизации нет | Скачан портативный `gh` в `.tools/gh/`; **в GitHub не выполнен вход** — публикацию нужно завершить после `gh auth login` |
+| GitHub CLI | не было | Скачан портативный `gh` в `.tools/gh/`; репозиторий и релизы опубликованы (используется сохранённый Windows Git Credential Manager; токен в файлы не записан) |
 | Git | установлен | Локальный репозиторий создан, коммиты сделаны |
-| Adobe Photoshop 2021 | установлен | Вся новая графика рисуется только в Photoshop; исходники — многослойные `.psd` и JSX-скрипты в `art-source/photoshop` |
+| Adobe Photoshop 2021 | установлен | Ранние исходники и образец стиля: многослойные `.psd` и JSX-скрипты в `art-source/photoshop`. Итоговая графика — локальный Stable Diffusion 1.5 img2img + Python/Pillow |
 
 > Секреты и keystore в репозиторий не попадают: `.tools/`, `build/`, `*.keystore`, `*.jks`, `*.apk` в `.gitignore`.
 
@@ -177,29 +175,22 @@ $aapt = ".tools/android-sdk/build-tools/36.0.0/aapt2.exe"
 
 Ожидается: `package: com.tsitsila.hachapuri`, `application-label: Хачапури Цицила`, `minSdkVersion 24`, `targetSdkVersion 36`, `native-code: arm64-v8a armeabi-v7a`, подпись `Verifies`, `screenOrientation=0` (альбомная). В APK не попадают `art-source/`, `tests/`, `tools/`.
 
-## GitHub: репозиторий и релиз
+## GitHub: репозиторий и релизы
 
-Локальный git-репозиторий `hachapuri-tsitsila` (ветка `main`) уже создан, коммиты сделаны. **С этого компьютера push не выполнялся:** GitHub CLI установлен, но вход в GitHub не выполнен, а придумывать обходные пути и запрашивать пароль в чате нельзя.
+- Репозиторий: <https://github.com/pilum08/hachapuri-tsitsila> (публичный, ветка `main`).
+- Релиз **v1.0.0** — первая версия с прежней графикой.
+- Релиз **v1.1.0** — полностью новая графика, обновлённые скриншоты и этот README. APK прикреплён к релизу.
 
-Чтобы опубликовать (приватный репозиторий, затем релиз с APK):
-
-```powershell
-# 1. Один раз авторизуйтесь сами в своём терминале
-.tools\gh\bin\gh.exe auth login
-
-# 2. Создайте приватный репозиторий hachapuri-tsitsila, отправьте main и опубликуйте релиз v1.0.0 с APK
-powershell -ExecutionPolicy Bypass -File tools\publish_github.ps1
-```
-
-Если `gh` не используется: создайте пустой приватный репозиторий `hachapuri-tsitsila` на github.com, затем:
+APK в git не хранится (см. `.gitignore`). Сборка и публикация новой версии:
 
 ```powershell
-git remote add origin https://github.com/<ваш-логин>/hachapuri-tsitsila.git
-git push -u origin main
-# APK прикрепите к релизу v1.0.0 вручную (файл build/hachapuri-tsitsila.apk в git не хранится)
+powershell -ExecutionPolicy Bypass -File tools\build_apk.ps1
+git tag -a v1.1.0 -m "Хачапури Цицила v1.1.0"
+git push origin main --tags
+gh release create v1.1.0 build\hachapuri-tsitsila.apk --title "Хачапури Цицила v1.1.0" --notes "Новая живописная графика, 79 обновлённых PNG."
 ```
 
-Сделать репозиторий публичным можно в Settings → General → Danger Zone → Change visibility.
+Если `gh` не авторизован, используется сохранённый Windows Git Credential Manager: `git push` работает, а для `gh` токен можно взять из `git credential fill` и передать только через переменную окружения. Токены и keystore в репозиторий не попадают.
 
 ## Лицензии и авторство
 

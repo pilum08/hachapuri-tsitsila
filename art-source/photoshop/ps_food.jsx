@@ -330,29 +330,17 @@ function drawHachapuri(parent, ox, oy, st) {
     ln(drip.ink, [[384, 210], [386, 230], [378, 246]], 1.2, st.cheeseLight, 58, 103);
     PS.log('H: cheese');
 
-    // яичный белок
-    var white = PS.form(root, 'Яичный белок', cp([[196, 216], [222, 202], [258, 208], [284, 200], [306, 216], [310, 242], [288, 262], [250, 268], [214, 258], [194, 238]]), st.eggWhite, st, {
-        shades: [SB(st.eggWhiteShade, 38, 8, 256, 258, 46, 14, 111), SB('#FFFDF7', 46, 7, 232, 220, 26, 12, 112), SB(st.eggWhiteShade, 28, 6, 300, 244, 14, 14, 113)],
-        outlineW: 1.3, seed: 111
-    });
     // желток
-    var yolk = PS.form(root, 'Желток', bl(256, 234, 29, 23, 121, 0.045), st.yolk, st, {
+    var yolk = PS.form(root, 'Желток', bl(257, 234, 33, 26, 121, 0.045), st.yolk, st, {
         noSmooth: true,
         shades: [SB(st.yolkShade, 44, 7, 270, 244, 18, 12, 122), SB(st.yolkLight, 48, 6, 244, 224, 15, 10, 123), SB(st.yolkLight, 40, 3, 248, 222, 7, 4, 124)],
         outlineW: 1.25, seed: 121
     });
     PS.fill(yolk.ink, cp(PS.blob(242, 226, 4.2, 2.6, 125, 7, 0.1, -0.4)), '#FFF8DC', 82, 0.6);
-    PS.dot(yolk.ink, ox + 272, oy + 224, 2.4, '#FFF0B8', 126, 68);
+    PS.dot(yolk.ink, ox + 274, oy + 226, 2.8, '#FFF0B8', 126, 70);
+    PS.fold = 0;
+    PS.hSlice = 0;
     PS.log('H: egg');
-
-    // тающий кусочек масла
-    var melt = PS.sub(root, 'Масло');
-    l = PS.inkLayer(melt, 'Масляная лужица');
-    PS.fill(l, cp(PS.blob(322, 240, 28, 10, 131, 9, 0.08)), st.butter, 42, 6);
-    var butter = PS.form(melt, 'Кусочек масла', cp([[304, 214], [324, 205], [346, 212], [346, 230], [326, 240], [304, 232]]), st.butter, st, {
-        shades: [SB(st.butterLight, 55, 5, 320, 214, 14, 6, 132), SB(st.butterShade, 40, 5, 332, 234, 12, 5, 133)], outlineW: 1.2, seed: 131
-    });
-    ln(butter.ink, [[310, 216], [326, 210], [340, 214]], 1.3, st.butterLight, 62, 134);
 
     // зелень на хачапури
     function leafOnTop(x, y, ang, sc, seed) {

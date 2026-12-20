@@ -1,10 +1,10 @@
-﻿# Публикация репозитория и APK на GitHub (запускать ПОСЛЕ самостоятельной авторизации: gh auth login).
+# Публикация репозитория и APK на GitHub (запускать ПОСЛЕ самостоятельной авторизации: gh auth login).
 # Использование:  powershell -ExecutionPolicy Bypass -File tools\publish_github.ps1
 param(
     [string]$RepoName = "hachapuri-tsitsila",
     [string]$Visibility = "private",
     [string]$Apk = "build/hachapuri-tsitsila.apk",
-    [string]$Tag = "v1.0.0"
+    [string]$Tag = "v1.1.0"
 )
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
@@ -33,7 +33,7 @@ if ($LASTEXITCODE -ne 0 -or -not $remote) {
 }
 if (-not (& git tag --list $Tag)) { & git tag -a $Tag -m "Хачапури Цицила $Tag" }
 & git push origin $Tag
-& gh release create $Tag $apkPath --title "Хачапури Цицила $Tag" --notes "Первый релиз: APK для Android (debug-подпись), портретная/альбомная ориентация — альбомная. Подробности в README."
+& gh release create $Tag $apkPath --title "Хачапури Цицила $Tag" --notes "Новая живописная графика: 79 обновлённых PNG, обновлённые скриншоты и README. APK для Android (debug-подпись), альбомная ориентация. Подробности в README."
 Write-Host "Релиз опубликован. APK прикреплён к релизу $Tag."
 
 
