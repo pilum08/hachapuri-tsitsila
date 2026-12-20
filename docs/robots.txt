@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pilum08.github.io/hachapuri-tsitsila/sitemap.xml

@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Хачапури Цицила — уютный симулятор грузинского ресторана</title>
+  <meta name="description" content="«Хачапури Цицила» — уютный симулятор грузинского ресторана для Android. Готовьте хинкали и хачапури пальцем, радуйте гостей, улучшайте зал. APK 72,6 МБ, офлайн, без рекламы.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#2c0d14">
+  <link rel="canonical" href="https://pilum08.github.io/hachapuri-tsitsila/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Хачапури Цицила">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Хачапури Цицила — уютный симулятор грузинского ресторана">
+  <meta property="og:description" content="Готовьте хинкали и хачапури пальцем, радуйте гостей и превращайте забегаловку в роскошный зал. Бесплатный APK для Android: офлайн, без рекламы.">
+  <meta property="og:url" content="https://pilum08.github.io/hachapuri-tsitsila/">
+  <meta property="og:image" content="https://pilum08.github.io/hachapuri-tsitsila/assets/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Хачапури Цицила — уютный симулятор грузинского ресторана">
+  <meta name="twitter:description" content="Бесплатный APK для Android: готовьте хинкали и хачапури пальцем, радуйте гостей и украшайте зал. Офлайн, без рекламы.">
+  <meta name="twitter:image" content="https://pilum08.github.io/hachapuri-tsitsila/assets/img/og-cover.jpg">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Хачапури Цицила">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/fonts/RussoOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/Neucha-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/screens/hall-luxury-lg.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Хачапури Цицила",
+    "description": "Уютный симулятор грузинского ресторана для Android: готовьте хинкали и хачапури пальцем, радуйте гостей и улучшайте зал.",
+    "operatingSystem": "Android 7.0 и новее",
+    "applicationCategory": "GameApplication",
+    "applicationSubCategory": "Simulation",
+    "softwareVersion": "1.1.0",
+    "fileSize": "76160751",
+    "inLanguage": "ru",
+    "url": "https://pilum08.github.io/hachapuri-tsitsila/",
+    "installUrl": "https://github.com/pilum08/hachapuri-tsitsila/releases/download/v1.1.0/hachapuri-tsitsila.apk",
+    "downloadUrl": "https://github.com/pilum08/hachapuri-tsitsila/releases/download/v1.1.0/hachapuri-tsitsila.apk",
+    "image": "https://pilum08.github.io/hachapuri-tsitsila/assets/img/og-cover.jpg",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" },
+    "author": { "@type": "Person", "name": "pilum08", "url": "https://github.com/pilum08" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/><path d="M5 20h14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7V5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+    <symbol id="i-touch" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4 9a8 8 0 0113-3l2 2M20 4v5h-5"/><path d="M20 15a8 8 0 01-13 3l-2-2M4 20v-5h5"/></symbol>
+    <symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 8.5a14 14 0 0118 0M6.5 12a9.7 9.7 0 0111 0M9.7 15.3a4.6 4.6 0 014.6 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/><path d="M4 4l16 16"/></symbol>
+    <symbol id="i-adfree" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.2"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5V4z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6l-5 4H4z"/><path d="M15.5 9.2a4 4 0 010 5.6M18.2 6.6a7.7 7.7 0 010 10.8"/></symbol>
+    <symbol id="i-chef" viewBox="0 0 24 24"><path d="M7 12a4 4 0 010-8 4 4 0 017.2-1.2A4 4 0 0117 12v3H7v-3z"/><path d="M7 15h10M9 19h6"/></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.6 6.2.9-4.5 4.4 1.1 6.1L12 17.1 6.4 20l1.1-6.1L3 9.5l6.2-.9L12 3z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-sign" viewBox="0 0 24 24"><path d="M4 6h16v8H4z"/><path d="M12 14v6M8 20h8"/><path d="M7 10h10"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2M11 8.5v5M8.5 11h5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v6a1 1 0 001 1h12a1 1 0 001-1v-6"/></symbol>
+    <symbol id="i-swipe" viewBox="0 0 24 24"><path d="M4 12h16M7 9l-3 3 3 3M17 9l3 3-3 3"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.6 4.7 18.6 5 18.6 5c.6 1.7.2 2.9.1 3.2.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></symbol>
+  </svg>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Хачапури Цицила — наверх">
+        <img src="assets/icons/icon-192.png" width="44" height="44" alt="" class="brand-icon">
+        <span class="brand-name">Хачапури <em>Цицила</em></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        <a href="#mobile">На телефоне</a>
+        <a href="#gallery">Скриншоты</a>
+        <a href="#menu">Кухня</a>
+        <a href="#install">Установка</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <a class="btn btn-primary btn-small header-cta" href="https://github.com/pilum08/hachapuri-tsitsila/releases/download/v1.1.0/hachapuri-tsitsila.apk" download aria-label="Скачать APK для Android">
+        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Скачать APK</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-ornament" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse-dot"></span>Android · v1.1.0 · офлайн</p>
+          <h1 class="hero-title"><span>Хачапури</span><span class="hero-title-gold">Цицила</span></h1>
+          <p class="hero-tagline">уютный симулятор грузинского ресторана</p>
+          <p class="hero-lead">Лепите хинкали пальцем, пеките хачапури с одним желтком, наливайте вино и чачу, радуйте гостей и превращайте обшарпанную забегаловку в ресторан, достойный Цицилы.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="https://github.com/pilum08/hachapuri-tsitsila/releases/download/v1.1.0/hachapuri-tsitsila.apk" download>
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+              <span>Скачать APK</span>
+              <small>72,6 МБ</small>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#gallery">
+              <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Посмотреть игру</span>
+            </a>
+          </div>
+          <ul class="meta-list" aria-label="Кратко об игре">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Android 7.0+</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-offline"/></svg>Без интернета</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-adfree"/></svg>Без рекламы</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-touch"/></svg>Только касание</li>
+          </ul>
+        </div>
+        <div class="hero-visual">
+          <div class="device-wrap">
+            <div class="device">
+              <img src="assets/screens/hall-luxury-lg.webp" width="1280" height="720" alt="Зал ресторана в игре «Хачапури Цицила»: гости, кошечка Цицила, золотые люстры и бархатные шторы" fetchpriority="high" decoding="async">
+            </div>
+            <span class="device-badge">v1.1.0 · новая графика</span>
+            <img class="hero-cat" src="assets/img/cat-happy.webp" width="300" height="273" alt="" aria-hidden="true" decoding="async">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-stats" aria-label="Игра в цифрах">
+      <div class="wrap">
+        <ul class="stats-card">
+          <li><strong>6</strong><span>блюд грузинской кухни</span></li>
+          <li><strong>3</strong><span>напитка в разных сосудах</span></li>
+          <li><strong>6</strong><span>гостей с характером</span></li>
+          <li><strong>30</strong><span>улучшений зала</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-light" id="mobile">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker">Сделано для телефона</p>
+          <h2>Красиво. Удобно. <span class="accent">Одним пальцем.</span></h2>
+          <p class="lead">Всё управление рассчитано на касание: крупные кнопки, широкие зоны нажатия и никаких мелких элементов, в которые нужно целиться.</p>
+        </header>
+        <div class="perks">
+          <article class="perk reveal">
+            <span class="perk-icon"><svg class="icon" aria-hidden="true"><use href="#i-touch"/></svg></span>
+            <h3>Один палец — весь ресторан</h3>
+            <p>Готовка, подача, покупки и уход за кошечкой — всё делается касанием и перетаскиванием.</p>
+          </article>
+          <article class="perk reveal">
+            <span class="perk-icon"><svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg></span>
+            <h3>Альбомная ориентация</h3>
+            <p>Поверните телефон горизонтально — зал, гости и пузырь заказа помещаются целиком.</p>
+          </article>
+          <article class="perk reveal">
+            <span class="perk-icon"><svg class="icon" aria-hidden="true"><use href="#i-offline"/></svg></span>
+            <h3>Работает в самолёте</h3>
+            <p>Игра не запрашивает интернет: ни загрузок, ни аккаунта, ни ожидания.</p>
+          </article>
+          <article class="perk reveal">
+            <span class="perk-icon"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg></span>
+            <h3>Прогресс всегда с вами</h3>
+            <p>Деньги, рецепты, декор и название ресторана сохраняются на устройстве.</p>
+          </article>
+          <article class="perk reveal">
+            <span class="perk-icon"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg></span>
+            <h3>Звук в одно касание</h3>
+            <p>28 звуков и музыка оживляют кухню и выключаются одной кнопкой.</p>
+          </article>
+          <article class="perk reveal">
+            <span class="perk-icon"><svg class="icon" aria-hidden="true"><use href="#i-adfree"/></svg></span>
+            <h3>Без рекламы и покупок</h3>
+            <p>Никаких баннеров, подписок и микроплатежей — только игра.</p>
+          </article>
+        </div>
+        <aside class="rotate-note reveal">
+          <span class="rotate-phone" aria-hidden="true"></span>
+          <div>
+            <strong>Поверните телефон горизонтально</strong>
+            <span>Игра создана для альбомной ориентации — так просторнее и кухне, и гостям.</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="gallery">
+      <div class="wrap">
+        <header class="section-head section-head-row reveal">
+          <div>
+            <p class="kicker">Скриншоты</p>
+            <h2>Так это выглядит в игре</h2>
+            <p class="lead">Листайте вбок — на телефоне скриншоты переключаются свайпом.</p>
+          </div>
+          <div class="carousel-buttons" aria-label="Переключение скриншотов">
+            <button class="icon-btn" type="button" data-gallery="prev" aria-label="Предыдущий скриншот"><svg class="icon" aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
+            <button class="icon-btn" type="button" data-gallery="next" aria-label="Следующий скриншот"><svg class="icon" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+          </div>
+        </header>
+        <div class="gallery-viewport">
+          <ul class="gallery-track" id="gallery-track" tabindex="0" aria-label="Галерея скриншотов, прокрутка вбок">
+            <li class="shot">
+              <button class="shot-media" type="button" data-full="assets/screens/menu-lg.webp" data-caption="Главное меню: фасад ресторана, луна и заснеженные горы">
+                <img src="assets/screens/menu-sm.webp" width="800" height="450" alt="Главное меню игры «Хачапури Цицила» с ночным фасадом ресторана" loading="lazy" decoding="async">
+                <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>Увеличить</span>
+              </button>
+              <p class="shot-caption"><span>01</span>Главное меню</p>
+            </li>
+            <li class="shot">
+              <button class="shot-media" type="button" data-full="assets/screens/hall-luxury-lg.webp" data-caption="Роскошный зал: бархат, золото и гости в ожидании заказа">
+                <img src="assets/screens/hall-luxury-sm.webp" width="800" height="450" alt="Роскошный зал ресторана с гостями и кошечкой Цицилой" loading="lazy" decoding="async">
+                <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>Увеличить</span>
+              </button>
+              <p class="shot-caption"><span>02</span>Зал мечты</p>
+            </li>
+            <li class="shot">
+              <button class="shot-media" type="button" data-full="assets/screens/khinkali-pinch-lg.webp" data-caption="Хинкали: защипываем тесто пальцем по часовой стрелке">
+                <img src="assets/screens/khinkali-pinch-sm.webp" width="800" height="450" alt="Мини-игра: защипывание хинкали пальцем по кругу" loading="lazy" decoding="async">
+                <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>Увеличить</span>
+              </button>
+              <p class="shot-caption"><span>03</span>Лепка хинкали</p>
+            </li>
+            <li class="shot">
+              <button class="shot-media" type="button" data-full="assets/screens/hachapuri-toppings-lg.webp" data-caption="Хачапури по-аджарски: масло и яйцо — последний штрих">
+                <img src="assets/screens/hachapuri-toppings-sm.webp" width="800" height="450" alt="Мини-игра: добавление масла и яйца на хачапури по-аджарски" loading="lazy" decoding="async">
+                <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>Увеличить</span>
+              </button>
+              <p class="shot-caption"><span>04</span>Последний штрих</p>
+            </li>
+            <li class="shot">
+              <button class="shot-media" type="button" data-full="assets/screens/hachapuri-serve-lg.webp" data-caption="Готовое хачапури по-аджарски: один желток, румяная корочка и тянущийся сыр">
+                <img src="assets/screens/hachapuri-serve-sm.webp" width="800" height="450" alt="Готовое хачапури по-аджарски с одним желтком на тарелке" loading="lazy" decoding="async">
+                <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>Увеличить</span>
+              </button>
+              <p class="shot-caption"><span>05</span>Готовое блюдо</p>
+            </li>
+            <li class="shot">
+              <button class="shot-media" type="button" data-full="assets/screens/drink-pour-lg.webp" data-caption="Напитки: вино, чача и тархун — каждый в своём сосуде">
+                <img src="assets/screens/drink-pour-sm.webp" width="800" height="450" alt="Мини-игра: наливание напитка в подходящий сосуд" loading="lazy" decoding="async">
+                <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>Увеличить</span>
+              </button>
+              <p class="shot-caption"><span>06</span>Наливаем напитки</p>
+            </li>
+            <li class="shot">
+              <button class="shot-media" type="button" data-full="assets/screens/rating-lg.webp" data-caption="Оценка гостя: звёзды, счёт, чаевые и новый уровень">
+                <img src="assets/screens/rating-sm.webp" width="800" height="450" alt="Экран оценки заказа: звёзды, счёт и чаевые" loading="lazy" decoding="async">
+                <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>Увеличить</span>
+              </button>
+              <p class="shot-caption"><span>07</span>Оценка и чаевые</p>
+            </li>
+            <li class="shot">
+              <button class="shot-media" type="button" data-full="assets/screens/recipes-lg.webp" data-caption="Книга рецептов: подсказки, ингредиенты и факты о блюдах">
+                <img src="assets/screens/recipes-sm.webp" width="800" height="450" alt="Книга рецептов с описанием грузинских блюд" loading="lazy" decoding="async">
+                <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>Увеличить</span>
+              </button>
+              <p class="shot-caption"><span>08</span>Книга рецептов</p>
+            </li>
+          </ul>
+          <div class="gallery-dots" id="gallery-dots" aria-label="Переключение скриншотов"></div>
+        </div>
+        <p class="gallery-hint"><svg class="icon" aria-hidden="true"><use href="#i-swipe"/></svg>Свайп вбок на телефоне или стрелки клавиатуры</p>
+      </div>
+    </section>
+
+    <section class="section section-light" id="menu">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker">Кухня</p>
+          <h2>Меню, которое хочется готовить</h2>
+          <p class="lead">Шесть блюд и три напитка. У каждого блюда — своя мини-игра, а у каждого напитка — правильный сосуд.</p>
+        </header>
+        <ul class="dish-grid">
+          <li class="dish reveal"><span class="dish-art"><img src="assets/dishes/khinkali.webp" width="300" height="300" alt="Хинкали на тарелке" loading="lazy" decoding="async"></span><h3>Хинкали</h3><p>лепим, варим, перчим</p></li>
+          <li class="dish reveal"><span class="dish-art"><img src="assets/dishes/khachapuri_adjar.webp" width="300" height="300" alt="Хачапури по-аджарски с одним желтком" loading="lazy" decoding="async"></span><h3>Хачапури по-аджарски</h3><p>сыр, лодочка, один желток</p></li>
+          <li class="dish reveal"><span class="dish-art"><img src="assets/dishes/khachapuri_imeruli.webp" width="300" height="300" alt="Хачапури по-имеретински" loading="lazy" decoding="async"></span><h3>Хачапури по-имеретински</h3><p>круглая лепёшка с сыром</p></li>
+          <li class="dish reveal"><span class="dish-art"><img src="assets/dishes/kharcho.webp" width="300" height="300" alt="Харчо в глиняной миске" loading="lazy" decoding="async"></span><h3>Харчо</h3><p>наваристый суп с рисом</p></li>
+          <li class="dish reveal"><span class="dish-art"><img src="assets/dishes/lobio.webp" width="300" height="300" alt="Лобио в глиняной миске" loading="lazy" decoding="async"></span><h3>Лобио</h3><p>фасоль, специи, толкушка</p></li>
+          <li class="dish reveal"><span class="dish-art"><img src="assets/dishes/pkhali.webp" width="300" height="300" alt="Пхали с гранатом" loading="lazy" decoding="async"></span><h3>Пхали</h3><p>зелёные шарики с гранатом</p></li>
+        </ul>
+        <h3 class="subhead reveal">Напитки</h3>
+        <ul class="drink-row">
+          <li class="drink reveal"><img src="assets/dishes/drink-wine.webp" width="240" height="312" alt="Бокал красного вина" loading="lazy" decoding="async"><div><strong>Вино</strong><span>бокал</span></div></li>
+          <li class="drink reveal"><img src="assets/dishes/drink-chacha.webp" width="240" height="312" alt="Рюмка чачи" loading="lazy" decoding="async"><div><strong>Чача</strong><span>маленькая рюмка</span></div></li>
+          <li class="drink reveal"><img src="assets/dishes/drink-tarhunch.webp" width="240" height="312" alt="Стакан тархуна" loading="lazy" decoding="async"><div><strong>Тархун</strong><span>высокий стакан</span></div></li>
+        </ul>
+        <p class="menu-note reveal"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Хачапури по-аджарски — только расплавленный сыр и один куриный желток, без белка и масла.</p>
+      </div>
+    </section>
+
+    <section class="section section-paper" id="guests">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker">Гости</p>
+          <h2>У каждого — свой характер</h2>
+          <p class="lead">Гия любит чачу, Тамара — уют, а Лука вечно спешит. Угадывайте вкусы, следите за терпением и получайте щедрые чаевые.</p>
+        </header>
+        <ul class="guest-rail" aria-label="Гости ресторана">
+          <li class="guest"><img src="assets/guests/gia.webp" width="288" height="360" alt="Гия — усатый гурман" loading="lazy" decoding="async"><h3>Гия</h3><span>Усатый гурман</span></li>
+          <li class="guest"><img src="assets/guests/tamara.webp" width="288" height="360" alt="Тамара — бабуля с добрым сердцем" loading="lazy" decoding="async"><h3>Тамара</h3><span>Бабуля с добрым сердцем</span></li>
+          <li class="guest"><img src="assets/guests/luka.webp" width="288" height="360" alt="Лука — торопливый студент" loading="lazy" decoding="async"><h3>Лука</h3><span>Торопливый студент</span></li>
+          <li class="guest"><img src="assets/guests/nino.webp" width="288" height="360" alt="Нино — модница-дегустатор" loading="lazy" decoding="async"><h3>Нино</h3><span>Модница-дегустатор</span></li>
+          <li class="guest"><img src="assets/guests/badri.webp" width="288" height="360" alt="Бадри — весёлый толстяк" loading="lazy" decoding="async"><h3>Бадри</h3><span>Весёлый толстяк</span></li>
+          <li class="guest"><img src="assets/guests/manana.webp" width="288" height="360" alt="Манана — светская львица" loading="lazy" decoding="async"><h3>Манана</h3><span>Светская львица</span></li>
+        </ul>
+        <p class="swipe-hint"><svg class="icon" aria-hidden="true"><use href="#i-swipe"/></svg>Листайте гостей вбок</p>
+      </div>
+    </section>
+
+    <section class="section section-light" id="features">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker">Что внутри</p>
+          <h2>Ресторан растёт вместе с вами</h2>
+          <p class="lead">От первой тарелки до «Легенды Цицилы» — в игре есть за что держаться.</p>
+        </header>
+        <div class="bento">
+          <article class="bento-card bento-wide reveal">
+            <span class="bento-icon"><svg class="icon" aria-hidden="true"><use href="#i-chef"/></svg></span>
+            <h3>Готовка руками</h3>
+            <p>Раскатайте тесто, защипните хинкали по кругу, перенесите желток на горячую лодочку, уследите за печью и налейте напиток в правильный сосуд. Каждое блюдо — своя мини-игра.</p>
+            <ul class="tag-list"><li>раскатка</li><li>защипывание</li><li>печь</li><li>налив</li></ul>
+          </article>
+          <article class="bento-card reveal">
+            <span class="bento-icon"><svg class="icon" aria-hidden="true"><use href="#i-house"/></svg></span>
+            <h3>Зал мечты</h3>
+            <p>6 категорий декора по 5 уровней: обои, пол, потолок, шторы, люстры и мебель. Каждое улучшение сразу видно в зале.</p>
+            <p class="bento-big">30 <span>улучшений</span></p>
+          </article>
+          <article class="bento-card reveal">
+            <span class="bento-icon"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
+            <h3>Звёзды и чаевые</h3>
+            <p>Точность, вкус, скорость и напиток складываются в оценку от 1 до 5 звёзд. Уют в зале повышает терпение и щедрость гостей.</p>
+          </article>
+          <article class="bento-card bento-cat reveal">
+            <img src="assets/img/cat-happy.webp" width="300" height="273" alt="Рыжая кошечка Цицила" loading="lazy" decoding="async">
+            <div>
+              <h3>Кошечка Цицила</h3>
+              <p>Живёт на подоконнике, мурлычет, радуется удачным заказам и даёт себя погладить.</p>
+            </div>
+          </article>
+          <article class="bento-card reveal">
+            <span class="bento-icon"><svg class="icon" aria-hidden="true"><use href="#i-sign"/></svg></span>
+            <h3>Ресторан с именем</h3>
+            <p>Придумайте название — оно появится на вывеске над входом и в интерфейсе. Ваш ресторан, ваша история.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="style">
+      <div class="wrap style-grid">
+        <div class="style-copy reveal">
+          <p class="kicker">Стиль</p>
+          <h2>Нарисовано, чтобы согревать</h2>
+          <p class="lead">Тёплая гуашь, терракота, старое золото и грузинские орнаменты. Живые лица гостей, уютные лампы, лоза и гранаты — всё нарисовано для игры.</p>
+          <ul class="style-points">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>79 обновлённых игровых иллюстраций</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Хинкали — сливочно-белые</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Хачапури по-аджарски — один желток, без белка</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Кошечка Цицила в четырёх настроениях</li>
+          </ul>
+          <a class="text-link text-link-light" href="https://github.com/pilum08/hachapuri-tsitsila/blob/main/art-source/photoshop/out/example_one.png" target="_blank" rel="noopener">Смотреть образец стиля <svg class="icon" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+        </div>
+        <figure class="style-art reveal">
+          <picture>
+            <source media="(max-width: 720px)" srcset="assets/img/style-art-800.webp" type="image/webp">
+            <img src="assets/img/style-art.webp" width="1400" height="933" alt="Иллюстрация в стиле игры: Гия с тарелкой хинкали, гости за столом и вид на грузинский город" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>Образец стиля «Хачапури Цицила»</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-light" id="install">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker">Установка</p>
+          <h2>На столе через минуту</h2>
+          <p class="lead">APK устанавливается напрямую, без магазина приложений. Файл весит 72,6 МБ.</p>
+        </header>
+        <div class="install-grid">
+          <ol class="steps reveal">
+            <li><span class="step-num">01</span><div><h3>Скачайте APK</h3><p>Нажмите «Скачать APK» — файл загрузится на телефон.</p></div></li>
+            <li><span class="step-num">02</span><div><h3>Откройте файл</h3><p>Если Android спросит, разрешите установку из этого источника — только для файла игры.</p></div></li>
+            <li><span class="step-num">03</span><div><h3>Поверните телефон</h3><p>Запустите игру и держите телефон горизонтально. Аккаунт и интернет не нужны.</p></div></li>
+          </ol>
+          <aside class="install-card reveal">
+            <p class="install-card-title">Хачапури Цицила</p>
+            <p class="install-card-meta">v1.1.0 · 72,6 МБ · Android 7.0+</p>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>arm64-v8a и armeabi-v7a</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>альбомная ориентация</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>разрешение на интернет не требуется</li>
+            </ul>
+            <a class="btn btn-primary btn-block" href="https://github.com/pilum08/hachapuri-tsitsila/releases/download/v1.1.0/hachapuri-tsitsila.apk" download>
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Скачать APK
+            </a>
+            <div class="qr qr-desktop">
+              <img src="assets/img/qr-page.png" width="560" height="560" alt="QR-код: открыть страницу игры на телефоне" loading="lazy" decoding="async">
+              <p>Наведите камеру телефона,<br>чтобы открыть страницу на нём</p>
+            </div>
+          </aside>
+        </div>
+        <div class="install-links reveal">
+          <a class="text-link text-link-dark" href="https://github.com/pilum08/hachapuri-tsitsila/releases" target="_blank" rel="noopener">Все релизы на GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+          <button class="text-link text-link-dark share-btn" type="button" data-share><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg> Поделиться страницей</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper" id="faq">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker">Вопросы</p>
+          <h2>Коротко о главном</h2>
+        </header>
+        <div class="faq-grid">
+          <details class="faq reveal" open>
+            <summary>Нужен ли интернет?</summary>
+            <p>Нет. Игра работает полностью офлайн и даже не запрашивает разрешение на доступ в сеть.</p>
+          </details>
+          <details class="faq reveal">
+            <summary>Игра платная?</summary>
+            <p>Нет. «Хачапури Цицила» бесплатна: без рекламы, подписок и встроенных покупок.</p>
+          </details>
+          <details class="faq reveal">
+            <summary>Почему APK, а не Google Play?</summary>
+            <p>Игра распространяется напрямую через GitHub Releases. Так релизы выходят быстрее, а страница игры остаётся полностью открытой.</p>
+          </details>
+          <details class="faq reveal">
+            <summary>Где сохраняется прогресс?</summary>
+            <p>В памяти устройства. Деньги, открытые блюда, декор, название ресторана и настройка звука остаются после закрытия игры.</p>
+          </details>
+          <details class="faq reveal">
+            <summary>Почему Android просит разрешение при установке?</summary>
+            <p>Система предупреждает об установке приложений не из магазина. Разрешение нужно только для установки самого APK.</p>
+          </details>
+          <details class="faq reveal">
+            <summary>На каких устройствах пойдёт игра?</summary>
+            <p>На Android 7.0 и новее с процессором arm64-v8a или armeabi-v7a. Нужен экран с поддержкой альбомной ориентации.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark final-cta" id="download">
+      <div class="wrap final-grid">
+        <div class="final-copy reveal">
+          <p class="kicker">Пора накрывать на стол</p>
+          <h2>Ваш ресторан уже ждёт гостей</h2>
+          <p class="lead">Скачайте APK, придумайте название и начните с первой тарелки хинкали. Дальше всё получится само — главное, не заставляйте гостей ждать.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="https://github.com/pilum08/hachapuri-tsitsila/releases/download/v1.1.0/hachapuri-tsitsila.apk" download>
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Скачать APK</span><small>72,6 МБ</small>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="https://github.com/pilum08/hachapuri-tsitsila" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub проекта</span>
+            </a>
+          </div>
+          <p class="final-meta">Бесплатно · без рекламы · Android 7.0+</p>
+        </div>
+        <div class="final-art reveal" aria-hidden="true">
+          <div class="final-frame">
+            <img src="assets/screens/hachapuri-serve-sm.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="final-sign">Хачапури <em>Цицила</em></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <img src="assets/icons/icon-192.png" width="52" height="52" alt="" loading="lazy">
+        <div><strong>Хачапури Цицила</strong><span>уютный симулятор грузинского ресторана</span></div>
+      </div>
+      <nav class="footer-nav" aria-label="Ссылки">
+        <a href="https://github.com/pilum08/hachapuri-tsitsila" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/pilum08/hachapuri-tsitsila/releases" target="_blank" rel="noopener">Релизы</a>
+        <a href="https://github.com/pilum08/hachapuri-tsitsila/blob/main/README.md" target="_blank" rel="noopener">README</a>
+        <a href="https://github.com/pilum08/hachapuri-tsitsila/blob/main/CREDITS.md" target="_blank" rel="noopener">CREDITS</a>
+        <a href="#top">Наверх ↑</a>
+      </nav>
+      <p class="footer-note">© <span data-year>2026</span> «Хачапури Цицила». Графика и звук созданы для проекта; подробности — в <a href="https://github.com/pilum08/hachapuri-tsitsila/blob/main/CREDITS.md" target="_blank" rel="noopener">CREDITS</a>. <span class="footer-version">v1.1.0</span></p>
+    </div>
+  </footer>
+
+  <div class="mobile-cta" id="mobile-cta">
+    <div class="mobile-cta-text"><strong>Скачать игру</strong><span>APK · 72,6 МБ · Android 7.0+</span></div>
+    <a class="btn btn-primary btn-small" href="https://github.com/pilum08/hachapuri-tsitsila/releases/download/v1.1.0/hachapuri-tsitsila.apk" download>
+      <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Скачать
+    </a>
+  </div>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Просмотр скриншота">
+    <button class="lightbox-close" type="button" data-lightbox-close aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <button class="lightbox-nav lightbox-prev" type="button" data-lightbox-prev aria-label="Предыдущий скриншот"><svg class="icon" aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox-nav lightbox-next" type="button" data-lightbox-next aria-label="Следующий скриншот"><svg class="icon" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

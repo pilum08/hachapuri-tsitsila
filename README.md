@@ -3,6 +3,8 @@
 Уютный 2D-симулятор грузинского ресторана на **Godot 4.7.2** (GDScript, рендерер **GL Compatibility**).  
 Игрок называет свой ресторан, принимает заказы, готовит грузинские блюда по этапам пальцем, наливает напитки, получает звёзды и деньги, а потом шаг за шагом превращает облезлую забегаловку в роскошный зал.
 
+**Страница игры:** <https://pilum08.github.io/hachapuri-tsitsila/> · **Скачать APK:** [v1.1.0, 72,6 МБ](https://github.com/pilum08/hachapuri-tsitsila/releases/download/v1.1.0/hachapuri-tsitsila.apk)
+
 ![Главное меню](art-source/screenshots/02_menu_main.png)
 ![Зал ресторана](art-source/screenshots/06_restaurant_luxury.png)
 ![Хинкали — защипывание](art-source/screenshots/15_khinkali_pinch.png)
@@ -76,8 +78,9 @@ art/                     PNG-графика: зал (слои по уровня�
 audio/                   28 WAV-файлов (24 звука, 3 цикла + музыка)
 fonts/                   Neucha, Russo One (OFL) + тексты лицензий
 tests/                   test_runner — автотесты; screenshot_runner — скриншоты
-tools/                   build_apk.ps1, publish_github.ps1, setup_android_env.py
+tools/                   build_apk.ps1, publish_github.ps1, verify_release.ps1, build_site_assets.py, setup_android_env.py
 art-source/              исходники: ai-pipeline (скрипты, промпты, манифест), photoshop (ранние JSX/PSD и образец стиля), скриншоты, генератор звука
+docs/                    одностраничный сайт игры для GitHub Pages (HTML/CSS/JS, WebP-ассеты, шрифты, иконки)
 build/                   готовый APK (не коммитится в git)
 ```
 
@@ -178,6 +181,7 @@ $aapt = ".tools/android-sdk/build-tools/36.0.0/aapt2.exe"
 ## GitHub: репозиторий и релизы
 
 - Репозиторий: <https://github.com/pilum08/hachapuri-tsitsila> (публичный, ветка `main`).
+- Страница игры: <https://pilum08.github.io/hachapuri-tsitsila/> — GitHub Pages из папки [`docs/`](docs).
 - Релиз **v1.0.0** — первая версия с прежней графикой.
 - Релиз **v1.1.0** — полностью новая графика, обновлённые скриншоты и этот README. APK: [hachapuri-tsitsila.apk](https://github.com/pilum08/hachapuri-tsitsila/releases/download/v1.1.0/hachapuri-tsitsila.apk) (72,6 МБ).
 
@@ -191,6 +195,15 @@ gh release create v1.1.0 build\hachapuri-tsitsila.apk --title "Хачапури 
 ```
 
 Если `gh` не авторизован, используется сохранённый Windows Git Credential Manager: `git push` работает, а для `gh` токен можно взять из `git credential fill` и передать только через переменную окружения. Токены и keystore в репозиторий не попадают.
+
+## Страница игры (GitHub Pages)
+
+[Открыть страницу](https://pilum08.github.io/hachapuri-tsitsila/) — один адаптивный экран о игре: преимущества для телефона, скриншоты, меню, гости, установка APK, вопросы и QR-код. Страница собрана без внешних зависимостей и работает при отключённом JavaScript (скачивание, галерея и FAQ остаются доступны).
+
+- Исходники: [`docs/index.html`](docs/index.html), [`docs/assets/css/style.css`](docs/assets/css/style.css), [`docs/assets/js/main.js`](docs/assets/js/main.js).
+- Ассеты: оптимизированные WebP-скриншоты и графика, шрифты Neucha/Russo One (OFL), иконки, OG-обложка и QR; пересборка — `python tools/build_site_assets.py` (нужны Pillow и `qrcode[pil]`).
+- Публикация: Settings → Pages → Source `Deploy from a branch`, ветка `main`, папка `/docs`; обновление — обычным коммитом и push.
+- Мобильные проверки: 360×740, 390×844, 430×932, 768×1024; десктоп — 1440×900 и 1920×1080; горизонтального переполнения нет.
 
 ## Лицензии и авторство
 
