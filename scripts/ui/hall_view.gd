@@ -9,7 +9,7 @@ signal cat_tapped
 
 const DW := 1280.0
 const DH := 720.0
-const GUEST_RECT := Rect2(874, 310, 272, 342)
+const GUEST_RECT := Rect2(884, 360, 236, 295)
 const CAT_RECT := Rect2(284, 270, 156, 140)
 const BUBBLE_X := 766.0
 const BUBBLE_Y := 78.0
