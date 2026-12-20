@@ -30,6 +30,7 @@
 
 - Общий лист стиля: [example_day.png](art-source/photoshop/out/example_day.png), многослойный исходник [example_day.psd](art-source/photoshop/out/example_day.psd).
 - Крупные фрагменты: [персонажи](art-source/photoshop/out/example_day_characters.png), [зал и еда](art-source/photoshop/out/example_day_hall_food.png), [лица](art-source/photoshop/out/example_day_faces.png).
+- План полной перерисовки всех 79 игровых PNG: [ASSET_PLAN.md](art-source/photoshop/ASSET_PLAN.md).
 
 После утверждения стиля вся графика игры будет перерисована в Photoshop, подключена в проект, проверена скриншотами и APK пересобран.
 
