@@ -475,6 +475,8 @@ func _draw_dough_circle(c: Vector2, r: float, filled: bool, opt_color: Color, se
 	var pts := _blob_points(c, r - 5.0, r - 5.0, 32, 0.022, seed + 3)
 	var closed := pts.duplicate(); closed.append(pts[0])
 	draw_polyline(closed, Color("#c9a878"), 3.0, true)
+	# рисованное тесто поверх ровного круга
+	_tex_fit("res://art/ui/dough_round.png", Rect2(c.x - r - 2.0, c.y - r + 2.0, r * 2.0 + 4.0, r * 2.0))
 	# мука
 	for k in range(5):
 		var a := k * 1.3 + seed
@@ -519,13 +521,13 @@ func _draw_pot(cx: float, cy: float, half_w: float, t: float, in_pot_count: int,
 	var half_h := half_w * 0.62
 	# плита/подставка
 	draw_style_box(_sb(Color("#3a302c"), UiKit.INK, 5, 20, 8), Rect2(cx - half_w - 34, cy + half_h * 0.94 - 18, half_w * 2 + 68, 46))
-	# огонь
+	# живой рисованный огонь
 	for i in range(5):
 		var fx := cx - half_w * 0.6 + i * half_w * 0.3
 		var fh := 30.0 + 10.0 * sin(t * 9.0 + i * 1.3)
-		var flame := PackedVector2Array([Vector2(fx - 16, cy + half_h * 0.94 + 4), Vector2(fx - 6, cy + half_h * 0.94 - fh * 0.45), Vector2(fx, cy + half_h * 0.94 - fh), Vector2(fx + 7, cy + half_h * 0.94 - fh * 0.45), Vector2(fx + 16, cy + half_h * 0.94 + 4)])
-		draw_colored_polygon(flame, Color("#e8782e") if i % 2 == 0 else Color("#f2b13a"))
-		draw_circle(Vector2(fx, cy + half_h * 0.94 - 4), 7.0, Color("#ffe27a"))
+		var base_y := cy + half_h * 0.94 + 8.0
+		draw_circle(Vector2(fx, base_y - fh * 0.35), fh * 1.05, Color(0.95, 0.55, 0.22, 0.20))
+		_tex_fit("res://art/ui/flame.png", Rect2(fx - fh * 0.72, base_y - fh * 2.0, fh * 1.44, fh * 2.0))
 	# ручки кастрюли
 	draw_arc(Vector2(cx - half_w - 4, cy), 34, PI * 0.55, PI * 1.45, 14, UiKit.INK, 16.0, true)
 	draw_arc(Vector2(cx - half_w - 4, cy), 34, PI * 0.55, PI * 1.45, 14, Color("#70625a"), 10.0, true)
@@ -551,8 +553,10 @@ func _draw_pot(cx: float, cy: float, half_w: float, t: float, in_pot_count: int,
 	# овальные крышки рисуем через точки
 	var rim_pts := _blob_points(Vector2(cx, rim_y), half_w, half_h * 0.3, 40, 0.0, 5)
 	_draw_closed_poly(rim_pts, Color("#8a7a6e"), UiKit.INK, 5.0)
+	# рисованная чугунная кастрюля (закрывает геометричную заливку)
+	_tex_fit("res://art/ui/pot_overlay.png", Rect2(cx - 1.24 * half_w, cy - 0.40 * half_w, 2.48 * half_w, 0.96 * half_w))
 	var water_pts := _blob_points(Vector2(cx, rim_y + 4), half_w - 22.0, half_h * 0.25, 40, 0.01, 6)
-	_draw_closed_poly(water_pts, Color("#7fb7cc"), Color("#4a7a8e"), 4.0)
+	_draw_closed_poly(water_pts, Color("#82afa4"), Color("#3f6b62"), 4.0)
 	# волны и пузыри
 	for k in range(3):
 		var rr := half_w * (0.3 + k * 0.22)
@@ -564,15 +568,13 @@ func _draw_pot(cx: float, cy: float, half_w: float, t: float, in_pot_count: int,
 		var by := rim_y + 2.0 + cos(ph) * half_h * 0.16 - fmod(t * 22.0 + k * 11.0, 18.0)
 		var br := 4.0 + (k % 3) * 2.0
 		draw_arc(Vector2(bx, by), br, 0, TAU, 12, Color(1, 1, 1, 0.65), 2.5, true)
-	# хинкали в воде
+	# хинкали в воде — рисованные мешочки с защипами
 	if show_dumplings:
 		for i in range(min(in_pot_count, 4)):
 			var dx := cx + (i - 1.5) * half_w * 0.36
 			var dy := rim_y + 6.0 + sin(t * 2.4 + i * 1.4) * 4.0 + (i % 2) * 6.0
-			draw_circle(Vector2(dx, dy), half_w * 0.145, Color("#f3dcb4"))
-			draw_arc(Vector2(dx, dy), half_w * 0.145, 0, TAU, 20, UiKit.INK, 4.5, true)
-			draw_line(Vector2(dx, dy - 2), Vector2(dx, dy - half_w * 0.12), Color("#a9855a"), 3.5, true)
-			draw_circle(Vector2(dx + 4, dy + 10), 3.0, Color("#a9855a"))
+			var ks := half_w * 0.40
+			_tex_fit("res://art/dishes/khinkali_raw.png", Rect2(dx - ks * 0.5, dy - ks * 0.62, ks, ks))
 	# пар
 	_draw_steam(cx, rim_y - half_h * 0.3 + 10.0, t, 1.0, Color(1, 0.97, 0.92, 0.55))
 
@@ -589,33 +591,20 @@ func _draw_scene() -> void:
 
 func _draw_roll() -> void:
 	_draw_board(Rect2(60, 132, 640, 552))
-	# тесто: с каждым движением всё тоньше и шире
+	# тесто: с каждым движением всё тоньше и шире (рисованная лепёшка)
 	var k := _roll_progress
 	var rx := lerpf(118.0, 208.0, k)
 	var ry := lerpf(104.0, 128.0, k)
 	var dc := DOUGH_CENTER
-	draw_circle(dc + Vector2(0, 12), rx + 4.0, Color(0.2, 0.12, 0.08, 0.14))
-	var blob := _blob_points(dc, rx, ry, 40, 0.035 * (1.0 - k * 0.65), 12)
-	_draw_closed_poly(blob, Color("#f7e7c9"), UiKit.INK, 6.0)
-	var inner := _blob_points(dc, rx - 14, ry - 14, 40, 0.022 * (1.0 - k * 0.5), 13)
-	var inner_closed := inner.duplicate(); inner_closed.append(inner[0])
-	draw_polyline(inner_closed, Color("#d9bf94"), 3.0, true)
-	# морщинки, которые разглаживаются
-	for i in range(4):
-		if k < float(i + 1) * 0.22:
-			var ox := (i - 1.5) * 34.0
-			draw_arc(dc + Vector2(ox, (i % 2) * 26.0 - 13.0), 22.0 - k * 14.0, 0.2, 2.2, 8, Color("#c7a574"), 4.0, true)
-	# мука
+	_tex_fit("res://art/ui/dough_round.png", Rect2(dc.x - rx, dc.y - ry, rx * 2.0, ry * 2.0))
+	# мука вокруг
 	for i in range(9):
 		var a := i * 2.1
 		draw_circle(dc + Vector2(cos(a) * (rx + 22.0), sin(a) * (ry + 18.0)), 4.5, Color(1, 0.98, 0.93, 0.6))
-	# скалка
+	# рисованная скалка
 	var px := _roll_pin_x
 	var py := 384.0 + (6.0 if _roll_pressing else 0.0)
-	draw_style_box(_sb(Color("#b97a42"), UiKit.INK, 5, 18, 6), Rect2(px - 112, py - 25, 224, 50))
-	for hx in [-1, 1]:
-		draw_style_box(_sb(Color("#8a5a34"), UiKit.INK, 5, 12, 4), Rect2(px + hx * 132 - 26, py - 14, 52, 28))
-	draw_line(Vector2(px - 86, py - 11), Vector2(px + 70, py - 11), Color(1, 1, 1, 0.3), 6.0, true)
+	_tex_fit("res://art/ui/rolling_pin.png", Rect2(px - 150, py - 32, 300, 64))
 	# правая панель
 	_round_rect(SIDE, Color("#fff3da"), UiKit.INK, 5, 24, 8)
 	_text(Rect2(SIDE.position.x + 24, SIDE.position.y + 24, SIDE.size.x - 48, 48), "Раскатайте тесто", 38, UiKit.INK, HORIZONTAL_ALIGNMENT_CENTER, true)
@@ -794,7 +783,8 @@ func _draw_boil_drop() -> void:
 	for i in range(_count):
 		if _in_pot[i] or i == _drag_idx:
 			continue
-		_draw_raw_khinkali(DUMB_POS[i], 60.0, i + 3)
+		var kp: Vector2 = DUMB_POS[i]
+		_tex_fit("res://art/dishes/khinkali_raw.png", Rect2(kp.x - 65, kp.y - 70, 130, 130))
 	# правая зона с кастрюлей
 	_round_rect(Rect2(632, 128, 622, 564), Color("#fff3da"), UiKit.INK, 5, 24, 8)
 	_text(Rect2(656, 148, 574, 42), "Кипящая вода", 34, UiKit.INK, HORIZONTAL_ALIGNMENT_CENTER, true)
@@ -813,7 +803,7 @@ func _draw_boil_drop() -> void:
 	_text(Rect2(656, 634, 574, 40), "В кастрюле: %d из %d" % [dropped, _count], 29, UiKit.INK, HORIZONTAL_ALIGNMENT_CENTER, true)
 	# перетаскиваемая хинкали
 	if _drag_idx >= 0:
-		_draw_raw_khinkali(_drag_pos, 64.0, _drag_idx + 3)
+		_tex_fit("res://art/dishes/khinkali_raw.png", Rect2(_drag_pos.x - 70, _drag_pos.y - 76, 140, 140))
 		draw_arc(_drag_pos, 74.0, 0, TAU, 24, Color(1, 1, 1, 0.5), 4.0, true)
 
 

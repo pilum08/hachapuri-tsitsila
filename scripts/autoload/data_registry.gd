@@ -63,6 +63,19 @@ const INGREDIENT_ICONS := {
 	"Баклажан": "eggplant",
 	"Грецкий орех": "walnut",
 	"Лесной орех": "hazelnuts",
+	"Мясо": "beef",
+	"Рис": "rice",
+	"Лук": "onion",
+	"Ткемали": "tkemale",
+	"Зелень": "greens",
+	"Кинза": "greens",
+	"Чеснок": "garlic",
+	"Фасоль": "red_beans",
+	"Орехи": "walnuts",
+	"Масло": "butter",
+	"Яйцо": "egg",
+	"Гранат": "pomegranate",
+	"Зёрна граната": "pomegranate",
 }
 
 

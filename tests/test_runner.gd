@@ -75,6 +75,12 @@ func _test_data() -> void:
 				if ip == "" or not ResourceLoader.exists(ip):
 					unknown_icons.append(str(opt.get("name", "")))
 	_check(unknown_icons.is_empty(), "у всех ингредиентов есть рисованная иконка (нет: %s)" % ", ".join(unknown_icons))
+	var extra_names := ["Мясо", "Рис", "Лук", "Ткемали", "Зелень", "Кинза", "Чеснок", "Фасоль", "Орехи", "Масло", "Яйцо", "Гранат", "Зёрна граната"]
+	var missing_extra: Array = []
+	for nm in extra_names:
+		if DataRegistry.ingredient_icon_path(nm) == "":
+			missing_extra.append(nm)
+	_check(missing_extra.is_empty(), "иконки для закладки и топпингов на месте (нет: %s)" % ", ".join(missing_extra))
 	for drink in DataRegistry.drinks:
 		_check(ResourceLoader.exists(drink.icon_path), "иконка напитка %s существует" % drink.id)
 		_check(drink.vessel_type in ["wine_glass", "shot", "tall_glass"], "сосуд напитка %s корректен" % drink.id)
@@ -91,6 +97,8 @@ func _test_data() -> void:
 		_check(ResourceLoader.exists("res://art/cat/cat_%s.png" % pose), "поза кошечки %s существует" % pose)
 	for lv in range(5):
 		_check(ResourceLoader.exists("res://art/hall/vine_%d.png" % lv), "лоза зала, уровень %d, существует" % lv)
+	for mi in ["res://art/ui/oven.png", "res://art/ui/flame.png", "res://art/ui/pot_overlay.png", "res://art/ui/cauldron_overlay.png", "res://art/ui/dough_round.png", "res://art/ui/rolling_pin.png", "res://art/dishes/khinkali_raw.png"]:
+		_check(ResourceLoader.exists(mi), "рисованный ассет мини-игр существует: %s" % mi.get_file())
 
 
 func _fake_order(dish_id: String, drink_id: String, wanted_group: String = "", wanted_id: String = "") -> Dictionary:

@@ -473,20 +473,9 @@ func _draw_knead() -> void:
 	for i in range(6):
 		var y := BOARD.position.y + 50 + i * 86
 		draw_line(Vector2(BOARD.position.x + 20, y), Vector2(BOARD.position.x + BOARD.size.x - 20, y + 4), Color("#bd8343"), 3.0, true)
-	# тесто
-	var wob := 0.05 + (0.04 * sin(_time * 9.0) if _kneading else 0.015 * sin(_time * 2.0))
-	draw_circle(DOUGH_C + Vector2(0, 14), 155.0, Color(0.2, 0.12, 0.08, 0.16))
-	var blob := _blob_points(DOUGH_C, 148.0, 138.0, 40, wob, 5)
-	_draw_closed_poly(blob, Color("#f7e7c9"), UiKit.INK, 6.0)
-	var inner := _blob_points(DOUGH_C + Vector2(0, -4), 112.0, 102.0, 36, 0.03, 6)
-	var ic := inner.duplicate(); ic.append(inner[0])
-	draw_polyline(ic, Color("#d9bf94"), 3.0, true)
-	for i in range(6):
-		var a := i * 1.05 + 0.4
-		draw_arc(DOUGH_C + Vector2(cos(a) * 64.0, sin(a) * 56.0), 28.0, a, a + 2.0, 8, Color("#cfae7e"), 4.0, true)
-	for i in range(10):
-		var a2 := i * 2.1
-		draw_circle(DOUGH_C + Vector2(cos(a2) * (166.0 + (i % 2) * 22.0), sin(a2) * (152.0 + (i % 3) * 16.0)), 4.5, Color(1, 0.98, 0.93, 0.6))
+	# рисованное тесто (слегка «дышит» при замесе)
+	var pulse := 1.0 + (0.012 * sin(_time * 9.0) if _kneading else 0.005 * sin(_time * 2.0))
+	_tex_fit("res://art/ui/dough_round.png", Rect2(DOUGH_C.x - 154.0 * pulse, DOUGH_C.y - 146.0 * pulse, 308.0 * pulse, 292.0 * pulse))
 	# круговые стрелки-подсказки
 	draw_arc(DOUGH_C, 208.0, -PI * 0.85, -PI * 0.15, 20, Color("#8f5a2a"), 7.0, true)
 	var ae := DOUGH_C + Vector2(cos(-PI * 0.15), sin(-PI * 0.15)) * 208.0
@@ -507,7 +496,7 @@ func _draw_knead() -> void:
 
 func _draw_choose() -> void:
 	_round_rect(BOARD, Color("#d9a05b"), UiKit.INK, 6, 26, 8)
-	_draw_round_full(Vector2(392, 420), 190.0, 150.0, Color("#f1d6a4"), false, false)
+	_tex_fit("res://art/ui/dough_round.png", Rect2(392.0 - 208.0, 420.0 - 192.0, 416.0, 390.0))
 	_text(Rect2(BOARD.position.x + 24, BOARD.position.y + 18, 420, 40), "Тесто готово!", 30, Color("#5a351e"), HORIZONTAL_ALIGNMENT_LEFT, true)
 	# правая панель
 	_round_rect(SIDE, Color("#fff3da"), UiKit.INK, 5, 24, 8)
@@ -528,6 +517,8 @@ func _draw_shape() -> void:
 		else:
 			_draw_round_full(TARGET_C + Vector2(0, 8), 222.0, 190.0, Color("#e2a552"), false)
 	else:
+		# рисованная основа теста под пунктирной направляющей
+		_tex_fit("res://art/ui/dough_round.png", Rect2(TARGET_C.x - 245.0, TARGET_C.y - 214.0, 490.0, 459.0))
 		# пунктирная направляющая
 		for i in range(_path.size()):
 			var pt: Vector2 = _path[i]
@@ -591,54 +582,26 @@ func _crust_color_for_bake(elapsed: float) -> Color:
 
 
 func _draw_bake() -> void:
-	# левая часть: печь
+	# левая часть: рисованная печь (устье прозрачное — внутри хачапури и пламя)
 	var area := Rect2(52, 128, 688, 564)
-	_round_rect(area, Color("#b5663f"), UiKit.INK, 5, 24, 8)
-	# кирпичики
-	for row in range(8):
-		for col in range(6):
-			var bx := area.position.x + 16 + col * 114 + (56 if row % 2 else 0)
-			var by := area.position.y + 16 + row * 68
-			if bx + 100 < area.position.x + area.size.x - 6:
-				draw_style_box(_sb(Color("#c4784e"), Color("#8f4a2a"), 3, 10, 0), Rect2(bx, by, 100, 56))
-	# устье печи
-	var mouth := Rect2(128, 236, 536, 384)
-	draw_style_box(_sb(Color("#3a2218"), UiKit.INK, 6, 50, 0), mouth)
-	draw_style_box(_sb(Color("#22120c"), Color("#8a4a2a"), 4, 42, 0), Rect2(144, 256, 504, 340))
-	# жар и пламя
+	# тёплое нутро печи (видно сквозь прозрачное устье текстуры)
+	draw_rect(Rect2(56, 128, 688, 564), Color("#1f0f0b"))
+	draw_circle(Vector2(380, 562), 238, Color("#6b2e1a"))
+	draw_circle(Vector2(380, 562), 166, Color("#a54822"))
+	_tex_fit("res://art/ui/oven.png", area)
 	var t := _time
 	for i in range(6):
 		var fx := 204.0 + i * 74.0
 		var fh := 54.0 + 20.0 * sin(t * 8.0 + i * 1.2)
-		var flame := PackedVector2Array([Vector2(fx - 24, 600), Vector2(fx - 10, 600 - fh * 0.55), Vector2(fx, 600 - fh), Vector2(fx + 11, 600 - fh * 0.55), Vector2(fx + 24, 600)])
-		draw_colored_polygon(flame, Color("#e8782e") if i % 2 == 0 else Color("#f2b13a"))
-		draw_circle(Vector2(fx, 588), 10.0, Color("#ffe27a"))
+		_tex_fit("res://art/ui/flame.png", Rect2(fx - fh * 0.56, 604.0 - fh * 1.7, fh * 1.12, fh * 1.7))
 	# хачапури в печи
 	var crust := _crust_color_for_bake(_bake_elapsed)
 	var cheese := _selected_cheese_color()
 	if _shape == "boat":
-		_draw_boat_full(BAKE_C + Vector2(0, -8), 196.0, 148.0, crust, cheese, false, false, -1.0, true)
-		# пар из печи
-		_draw_steam(BAKE_C.x, BAKE_C.y - 86, _time, 0.8, Color(1, 0.9, 0.75, 0.35))
-	else:
-		_draw_round_full(BAKE_C + Vector2(0, -6), 172.0, 138.0, crust, false, true)
-		_draw_steam(BAKE_C.x, BAKE_C.y - 88, _time, 0.8, Color(1, 0.9, 0.75, 0.35))
-	# дверца-рамка и ручка
-	draw_style_box(_sb(Color("#8a4a2a"), UiKit.INK, 5, 22, 4), Rect2(116, 222, 560, 416))
-	# вырезаем «окно» поверх рамки: рисуем внутреннюю рамку печи заново
-	draw_style_box(_sb(Color("#2a150e"), UiKit.INK, 5, 40, 0), Rect2(136, 244, 520, 366))
-	# заново рисуем хачапури внутри окна (чтобы рамка не перекрывала)
-	draw_style_box(_sb(Color("#22120c"), Color("#6b3520"), 4, 34, 0), Rect2(150, 258, 492, 338))
-	for i in range(6):
-		var fx2 := 204.0 + i * 74.0
-		var fh2 := 46.0 + 18.0 * sin(t * 8.0 + i * 1.2)
-		var flame2 := PackedVector2Array([Vector2(fx2 - 22, 592), Vector2(fx2 - 9, 592 - fh2 * 0.55), Vector2(fx2, 592 - fh2), Vector2(fx2 + 10, 592 - fh2 * 0.55), Vector2(fx2 + 22, 592)])
-		draw_colored_polygon(flame2, Color("#e8782e") if i % 2 == 0 else Color("#f2b13a"))
-	if _shape == "boat":
 		_draw_boat_full(BAKE_C + Vector2(0, -24), 184.0, 136.0, crust, cheese, false, false, -1.0, true)
 	else:
 		_draw_round_full(BAKE_C + Vector2(0, -22), 160.0, 126.0, crust, false, true)
-	draw_style_box(_sb(Color("#d9a05b"), UiKit.INK, 5, 16, 4), Rect2(346, 606, 100, 26))
+	_draw_steam(BAKE_C.x, BAKE_C.y - 100, _time, 0.8, Color(1, 0.9, 0.75, 0.35))
 	_text(Rect2(area.position.x + 20, area.position.y + 16, 420, 42), "Печь", 32, Color("#fff1d6"), HORIZONTAL_ALIGNMENT_LEFT, true, 4, UiKit.INK)
 	# правая панель с таймером
 	var panel := Rect2(760, 128, 474, 416)
@@ -659,17 +622,10 @@ func _draw_chip(rect: Rect2, item: String, added: bool, dragging: bool) -> void:
 	_round_rect(rect, Color("#fffaf0") if not added else Color("#e6efd8"), UiKit.GOLD if not added else UiKit.GREEN, 5, 22, 5)
 	var c := rect.position + Vector2(rect.size.x * 0.5, 82)
 	if item == "butter":
-		# кусочек масла
-		draw_style_box(_sb(Color("#ffe27a"), Color("#b8862e"), 5, 12, 4), Rect2(c.x - 46, c.y - 26, 92, 52))
-		draw_line(Vector2(c.x - 34, c.y - 14), Vector2(c.x + 24, c.y - 14), Color(1, 1, 1, 0.5), 6.0, true)
-		draw_circle(Vector2(c.x + 28, c.y + 22), 9.0, Color("#ffe27a"))
+		_tex_fit("res://art/ui_icons/ingredients/butter.png", Rect2(c.x - 46, c.y - 50, 92, 92))
 		_text(Rect2(rect.position.x, rect.position.y + 124, rect.size.x, 34), "Масло", 28, UiKit.INK, HORIZONTAL_ALIGNMENT_CENTER, true)
 	elif item == "egg":
-		var wp := _blob_points(c, 50.0, 40.0, 22, 0.08, 33)
-		_draw_closed_poly(wp, Color("#fffaf0"), Color("#c9ad7a"), 4.5)
-		draw_circle(c + Vector2(2, 0), 22.0, Color("#f3b336"))
-		draw_arc(c + Vector2(2, 0), 22.0, 0, TAU, 22, Color("#b87a1e"), 4.0, true)
-		draw_circle(c + Vector2(-5, -7), 6.0, Color("#ffe08a"))
+		_tex_fit("res://art/ui_icons/ingredients/egg.png", Rect2(c.x - 46, c.y - 50, 92, 92))
 		_text(Rect2(rect.position.x, rect.position.y + 124, rect.size.x, 34), "Яйцо", 28, UiKit.INK, HORIZONTAL_ALIGNMENT_CENTER, true)
 	if added:
 		draw_style_box(_sb(Color("#e6efd8"), Color("#5e8c3a"), 4, 16, 0), Rect2(rect.position.x + 16, rect.position.y + rect.size.y - 46, rect.size.x - 32, 36))
