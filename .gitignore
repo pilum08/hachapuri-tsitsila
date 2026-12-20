@@ -46,3 +46,9 @@ cards_log.txt
 # Photoshop local logs
 photoshop_batch_log.txt
 art-source/photoshop/out/*.log
+art-source/photoshop/asset_*_log.txt
+
+# Local AI/style experiments (large scratch, not part of the released assets)
+art-source/photoshop/ai/
+ai_req.json
+ai_models.json
