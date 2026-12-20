@@ -179,7 +179,7 @@ $aapt = ".tools/android-sdk/build-tools/36.0.0/aapt2.exe"
 
 - Репозиторий: <https://github.com/pilum08/hachapuri-tsitsila> (публичный, ветка `main`).
 - Релиз **v1.0.0** — первая версия с прежней графикой.
-- Релиз **v1.1.0** — полностью новая графика, обновлённые скриншоты и этот README. APK прикреплён к релизу.
+- Релиз **v1.1.0** — полностью новая графика, обновлённые скриншоты и этот README. APK: [hachapuri-tsitsila.apk](https://github.com/pilum08/hachapuri-tsitsila/releases/download/v1.1.0/hachapuri-tsitsila.apk) (72,6 МБ).
 
 APK в git не хранится (см. `.gitignore`). Сборка и публикация новой версии:
 
