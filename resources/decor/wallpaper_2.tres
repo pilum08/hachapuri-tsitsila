@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DecorItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/decor_item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "wallpaper_2"
+category_id = "wallpaper"
+category_name = "Обои"
+category_order = 2
+level = 2
+display_name = "Тёплые обои с орнаментом"
+description = "Бежевые обои с грузинским орнаментом и виноградными лозами."
+price = 320
+comfort = 2
+texture_path = "res://art/hall/wallpaper_2.png"

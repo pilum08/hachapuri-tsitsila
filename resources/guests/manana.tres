@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="GuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/guest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "manana"
+display_name = "Манана"
+subtitle = "Светская львица"
+sprite_prefix = "manana"
+greeting = "Добрый вечер. Надеюсь, у вас всё на высшем уровне?"
+thanks = "Изумительно! Я приведу сюда весь свет!"
+angry_line = "Это возмутительно! Позовите управляющего!"
+patience_seconds = 86
+tip_multiplier = 1.5
+picky_chance = 0.65
+two_dish_chance = 0.35
+unlock_level = 4
+loved_ingredients = ["suluguni", "eggplant", "wine"]
+hated_ingredients = []
+favorite_drinks = ["wine", "chacha"]

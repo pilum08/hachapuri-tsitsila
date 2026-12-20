@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="GuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/guest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "nino"
+display_name = "Нино"
+subtitle = "Модница-дегустатор"
+sprite_prefix = "nino"
+greeting = "Привет-привет! Удиви меня, я всё пробую в Тбилиси!"
+thanks = "Браво! Это достойно обложки журнала!"
+angry_line = "Фи... В следующий раз выберу другое место."
+patience_seconds = 105
+tip_multiplier = 1.25
+picky_chance = 0.4
+two_dish_chance = 0.3
+unlock_level = 2
+loved_ingredients = ["suluguni", "spinach", "wine"]
+hated_ingredients = []
+favorite_drinks = ["wine"]

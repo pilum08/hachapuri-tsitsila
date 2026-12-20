@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="DishData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/dish_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "khinkali"
+display_name = "Хинкали"
+description = "Сочные грузинские «пельмени-мешочки» с бульоном внутри. Главное — аккуратные защипы и вовремя выловить из кипятка!"
+icon_path = "res://art/dishes/khinkali.png"
+flow_type = "khinkali"
+unlock_level = 1
+base_price = 28
+cook_seconds = 12
+is_hearty = true
+drink_pairings = ["chacha", "wine"]
+ingredient_groups = [{
+  "id": "filling",
+  "prompt": "Выберите начинку для хинкали",
+  "options": [{
+    "id": "lamb",
+    "name": "Баранина",
+    "taste": 0.92,
+    "price_bonus": 5,
+    "color": "#a9563f",
+    "desc": "Сочная, ароматная, с зеленью"
+  }, {
+    "id": "pork_beef",
+    "name": "Говядина со свининой",
+    "taste": 0.88,
+    "price_bonus": 3,
+    "color": "#b86a55",
+    "desc": "Классика: сытно и наваристо"
+  }, {
+    "id": "cheese",
+    "name": "Сыр",
+    "taste": 0.84,
+    "price_bonus": 2,
+    "color": "#f0d98c",
+    "desc": "Тягучая сырная начинка"
+  }, {
+    "id": "mushrooms",
+    "name": "Грибы",
+    "taste": 0.86,
+    "price_bonus": 4,
+    "color": "#9b7b5a",
+    "desc": "Лесной аромат и сочность"
+  }]
+}]
+flow_params = {
+  "count": 4,
+  "timer_total": 14,
+  "perfect_start": 6.5,
+  "perfect_end": 10.5,
+  "ok_start": 4.8,
+  "ok_end": 12.2,
+  "boil_item": "Хинкали"
+}
+fun_fact = "Хвостик хинкали не едят — за него держат, а по количеству хвостиков на тарелке считают, кто сколько съел!"

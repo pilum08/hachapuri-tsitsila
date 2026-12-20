@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DecorItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/decor_item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "furniture_1"
+category_id = "furniture"
+category_name = "Столики и стулья"
+category_order = 0
+level = 1
+display_name = "Дешёвое дерево"
+description = "Простые деревянные столы и табуреты — уже не стыдно посадить гостя!"
+price = 120
+comfort = 1
+texture_path = "res://art/hall/furniture_1.png"

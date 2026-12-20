@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DrinkData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/drink_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "wine"
+display_name = "Вино"
+vessel_name = "бокал"
+vessel_type = "wine_glass"
+liquid_color = Color(0.56, 0.14, 0.22, 1)
+base_price = 7
+icon_path = "res://art/drinks/wine.png"
+description = "Красное грузинское вино в бокале. Отлично подходит к хинкали и хачапури."
+fun_fact = "Настоящее грузинское вино выдерживают в глиняных кувшинах-квеври, закопанных в землю."

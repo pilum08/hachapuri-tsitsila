@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DecorItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/decor_item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "chandelier_0"
+category_id = "chandelier"
+category_name = "Люстры"
+category_order = 5
+level = 0
+display_name = "Голая лампочка"
+description = "Одинокая лампочка на проводе. Романтика по-соседски."
+price = 0
+comfort = 0
+texture_path = "res://art/hall/chandelier_0.png"

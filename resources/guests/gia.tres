@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="GuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/guest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "gia"
+display_name = "Гия"
+subtitle = "Усатый гурман"
+sprite_prefix = "gia"
+greeting = "Салам, дорогой! Накорми так, чтоб усы облизывать!"
+thanks = "Вот это по-грузински! Даже мама угодила бы!"
+angry_line = "Эх, зря я не пошёл к соседу..."
+patience_seconds = 125
+tip_multiplier = 1.15
+picky_chance = 0.35
+two_dish_chance = 0.15
+unlock_level = 1
+loved_ingredients = ["lamb", "suluguni", "chacha"]
+hated_ingredients = ["mushrooms"]
+favorite_drinks = ["chacha", "wine"]

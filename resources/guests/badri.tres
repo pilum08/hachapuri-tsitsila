@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="GuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/guest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "badri"
+display_name = "Бадри"
+subtitle = "Весёлый толстяк"
+sprite_prefix = "badri"
+greeting = "Ого-го! Я проголодался так, что съел бы целого быка!"
+thanks = "Ух, развернулся! Лучший ресторан в городе!"
+angry_line = "Как же так? Я же почти лопнул от ожидания..."
+patience_seconds = 140
+tip_multiplier = 1.05
+picky_chance = 0.2
+two_dish_chance = 0.55
+unlock_level = 3
+loved_ingredients = ["lamb", "red", "walnut"]
+hated_ingredients = ["green"]
+favorite_drinks = ["tarhunch", "chacha"]

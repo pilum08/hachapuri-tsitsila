@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="DishData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/dish_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "khachapuri_imeruli"
+display_name = "Хачапури по-имеретински"
+description = "Круглая золотистая лепёшка с тянущимся сыром внутри. Просто, тепло и очень по-домашнему."
+icon_path = "res://art/dishes/khachapuri_imeruli.png"
+flow_type = "hachapuri"
+unlock_level = 3
+base_price = 22
+cook_seconds = 11
+is_hearty = false
+drink_pairings = ["wine", "tarhunch"]
+ingredient_groups = [{
+  "id": "cheese",
+  "prompt": "Выберите сыр для хачапури",
+  "options": [{
+    "id": "imeruli",
+    "name": "Имеретинский сыр",
+    "taste": 0.84,
+    "price_bonus": 0,
+    "color": "#efe3bd",
+    "desc": "Нежный, сливочный, классический"
+  }, {
+    "id": "suluguni",
+    "name": "Сулугуни",
+    "taste": 0.91,
+    "price_bonus": 3,
+    "color": "#f3e2ae",
+    "desc": "Солоноватый, с тянущимися нитями"
+  }, {
+    "id": "cheese_mix",
+    "name": "Смесь сыров",
+    "taste": 0.98,
+    "price_bonus": 6,
+    "color": "#f5d98a",
+    "desc": "Самый богатый вкус"
+  }]
+}]
+flow_params = {
+  "shape": "round",
+  "toppings": ["butter"],
+  "timer_total": 14,
+  "perfect_start": 7,
+  "perfect_end": 10.5,
+  "ok_start": 5.4,
+  "ok_end": 12.2
+}
+fun_fact = "Имеретинское хачапури жарят на сухой сковороде, а горячую лепёшку щедро смазывают сливочным маслом."

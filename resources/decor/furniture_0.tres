@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DecorItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/decor_item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "furniture_0"
+category_id = "furniture"
+category_name = "Столики и стулья"
+category_order = 0
+level = 0
+display_name = "Пластиковые столики"
+description = "Шаткие пластиковые столы и стулья, липкая клеёнка. Начало большого пути!"
+price = 0
+comfort = 0
+texture_path = "res://art/hall/furniture_0.png"

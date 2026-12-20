@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DecorItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/decor_item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "floor_4"
+category_id = "floor"
+category_name = "Пол"
+category_order = 3
+level = 4
+display_name = "Мозаичный мрамор"
+description = "Мозаика из мрамора с золотым медальоном в центре зала."
+price = 1600
+comfort = 5
+texture_path = "res://art/hall/floor_4.png"

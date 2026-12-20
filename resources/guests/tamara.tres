@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="GuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/guest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "tamara"
+display_name = "Тамара"
+subtitle = "Бабуля с добрым сердцем"
+sprite_prefix = "tamara"
+greeting = "Здравствуй, солнышко! Покорми бабушку домашним."
+thanks = "Ой, вкуснота! Возьми ещё на чай, золотце."
+angry_line = "Ох, сердце моё... Ну что ж ты так?"
+patience_seconds = 150
+tip_multiplier = 0.95
+picky_chance = 0.15
+two_dish_chance = 0.05
+unlock_level = 1
+loved_ingredients = ["cheese", "imeruli", "tarhunch"]
+hated_ingredients = []
+favorite_drinks = ["tarhunch", "wine"]

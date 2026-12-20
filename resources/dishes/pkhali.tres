@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="DishData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/dish_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "pkhali"
+display_name = "Пхали"
+description = "Холодная закуска из мелко рубленой зелени с грецким орехом, чесноком и зёрнами граната."
+icon_path = "res://art/dishes/pkhali.png"
+flow_type = "pkhali"
+unlock_level = 5
+base_price = 16
+cook_seconds = 5
+is_hearty = false
+drink_pairings = ["tarhunch", "wine"]
+ingredient_groups = [{
+  "id": "base",
+  "prompt": "Выберите основу для пхали",
+  "options": [{
+    "id": "spinach",
+    "name": "Шпинат",
+    "taste": 0.88,
+    "price_bonus": 1,
+    "color": "#4f8a3b",
+    "desc": "Нежный зелёный вкус"
+  }, {
+    "id": "beet",
+    "name": "Свёкла",
+    "taste": 0.86,
+    "price_bonus": 2,
+    "color": "#9a2f52",
+    "desc": "Яркий рубиновый цвет"
+  }, {
+    "id": "eggplant",
+    "name": "Баклажан",
+    "taste": 0.9,
+    "price_bonus": 4,
+    "color": "#5b3b6b",
+    "desc": "Пряный и сытный"
+  }]
+}, {
+  "id": "nuts",
+  "prompt": "Какие орехи добавим?",
+  "options": [{
+    "id": "walnut",
+    "name": "Грецкий орех",
+    "taste": 0.92,
+    "price_bonus": 2,
+    "color": "#b08a62",
+    "desc": "Классика пхали"
+  }, {
+    "id": "hazelnut",
+    "name": "Лесной орех",
+    "taste": 0.89,
+    "price_bonus": 3,
+    "color": "#c1955b",
+    "desc": "Сладковатый ореховый акцент"
+  }]
+}]
+flow_params = {
+  "choose_groups": [0, 1],
+  "chop_goal": 8,
+  "chop_text": "Нарубите основу ножом",
+  "balls_count": 3,
+  "garnish_name": "Зёрна граната",
+  "garnish_color": "#b52b3a"
+}
+fun_fact = "Пхали лепят в форме шариков и украшают зёрнами граната — это одна из главных закусок грузинского застолья."

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DrinkData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/drink_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "chacha"
+display_name = "Чача"
+vessel_name = "маленькая рюмка"
+vessel_type = "shot"
+liquid_color = Color(0.93, 0.88, 0.72, 1)
+base_price = 5
+icon_path = "res://art/drinks/chacha.png"
+description = "Крепкий виноградный напиток. Подаётся в крошечной рюмке — самое то после сытных хинкали."
+fun_fact = "Чачу гонят из виноградных выжимок. Говорят, она «лечит всё, кроме лени»."

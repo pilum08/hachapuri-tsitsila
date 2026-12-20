@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DecorItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/decor_item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "curtains_0"
+category_id = "curtains"
+category_name = "Шторы"
+category_order = 1
+level = 0
+display_name = "Без штор"
+description = "Голое окно, сквозняк и любопытные соседи."
+price = 0
+comfort = 0
+texture_path = "res://art/hall/curtains_0.png"

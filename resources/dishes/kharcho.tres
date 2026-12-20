@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="DishData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/dish_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "kharcho"
+display_name = "Харчо"
+description = "Наваристый острый суп с мясом, рисом, ткемали, орехами и зеленью. Согревает даже в горах."
+icon_path = "res://art/dishes/kharcho.png"
+flow_type = "pot"
+unlock_level = 2
+base_price = 24
+cook_seconds = 11
+is_hearty = true
+drink_pairings = ["wine", "tarhunch"]
+ingredient_groups = [{
+  "id": "meat",
+  "prompt": "Какое мясо возьмём для харчо?",
+  "options": [{
+    "id": "beef",
+    "name": "Говядина",
+    "taste": 0.88,
+    "price_bonus": 3,
+    "color": "#8a4b36",
+    "desc": "Классическая основа харчо"
+  }, {
+    "id": "lamb",
+    "name": "Баранина",
+    "taste": 0.93,
+    "price_bonus": 6,
+    "color": "#a45a42",
+    "desc": "Наваристее и ароматнее"
+  }]
+}, {
+  "id": "style",
+  "prompt": "Какой характер у харчо?",
+  "options": [{
+    "id": "mild",
+    "name": "Умеренно острый",
+    "taste": 0.85,
+    "price_bonus": 0,
+    "color": "#d4633a",
+    "desc": "Мягкий вкус для каждого"
+  }, {
+    "id": "hot",
+    "name": "Острый с перцем",
+    "taste": 0.92,
+    "price_bonus": 2,
+    "color": "#c83a2c",
+    "desc": "Перчит так, что уши горят"
+  }, {
+    "id": "megrel",
+    "name": "По-мегрельски, с орехами",
+    "taste": 0.98,
+    "price_bonus": 5,
+    "color": "#b97a4b",
+    "desc": "Грецкие орехи и побольше зелени"
+  }]
+}]
+flow_params = {
+  "choose_groups": [0, 1],
+  "add_sequence": [{
+    "id": "meat",
+    "name": "Мясо",
+    "color": "#8a4b36"
+  }, {
+    "id": "rice",
+    "name": "Рис",
+    "color": "#f0e2b8"
+  }, {
+    "id": "onion",
+    "name": "Лук",
+    "color": "#e9d7a8"
+  }, {
+    "id": "tkemali",
+    "name": "Ткемали",
+    "color": "#8f2f45"
+  }, {
+    "id": "greens",
+    "name": "Зелень",
+    "color": "#4f8f3a"
+  }],
+  "pot_title": "Харчо",
+  "action": "stir",
+  "action_goal": 2,
+  "action_text": "Помешайте харчо по кругу (2 оборота)",
+  "liquid_color": "#b5482d",
+  "timer_total": 13,
+  "perfect_start": 6,
+  "perfect_end": 9.5,
+  "ok_start": 4.5,
+  "ok_end": 11.2
+}
+fun_fact = "Слово «харчо» происходит от грузинского «харчо» — говядина. Ткемали придаёт супу фирменную кислинку."

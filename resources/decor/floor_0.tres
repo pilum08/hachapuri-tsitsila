@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DecorItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/decor_item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "floor_0"
+category_id = "floor"
+category_name = "Пол"
+category_order = 3
+level = 0
+display_name = "Старый линолеум"
+description = "Пошарпанный линолеум с потёртостями и задирами."
+price = 0
+comfort = 0
+texture_path = "res://art/hall/floor_0.png"

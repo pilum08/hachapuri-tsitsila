@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="GuestData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/guest_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "luka"
+display_name = "Лука"
+subtitle = "Торопливый студент"
+sprite_prefix = "luka"
+greeting = "Здорово! Я голодный как волк, только быстро!"
+thanks = "Вот это скорость и вкус! Респект!"
+angry_line = "Ну нееет, я же торопился..."
+patience_seconds = 92
+tip_multiplier = 1
+picky_chance = 0.45
+two_dish_chance = 0.4
+unlock_level = 2
+loved_ingredients = ["cheese", "pork_beef"]
+hated_ingredients = ["beet"]
+favorite_drinks = ["tarhunch"]

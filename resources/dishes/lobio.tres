@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="DishData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/dish_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "lobio"
+display_name = "Лобио"
+description = "Ароматная фасоль с луком, чесноком, зеленью и специями. Подаётся в глиняном горшочке."
+icon_path = "res://art/dishes/lobio.png"
+flow_type = "pot"
+unlock_level = 4
+base_price = 19
+cook_seconds = 10
+is_hearty = false
+drink_pairings = ["tarhunch", "wine"]
+ingredient_groups = [{
+  "id": "beans",
+  "prompt": "Какая фасоль пойдёт в лобио?",
+  "options": [{
+    "id": "red",
+    "name": "Красная фасоль",
+    "taste": 0.88,
+    "price_bonus": 2,
+    "color": "#8f3b3b",
+    "desc": "Классика грузинской кухни"
+  }, {
+    "id": "green",
+    "name": "Стручковая фасоль",
+    "taste": 0.84,
+    "price_bonus": 4,
+    "color": "#5c8f3c",
+    "desc": "Легче и свежее"
+  }]
+}, {
+  "id": "style",
+  "prompt": "Чем обогатим лобио?",
+  "options": [{
+    "id": "classic",
+    "name": "С луком и кинзой",
+    "taste": 0.88,
+    "price_bonus": 0,
+    "color": "#d8c49a",
+    "desc": "Проверенный временем рецепт"
+  }, {
+    "id": "walnuts",
+    "name": "С грецкими орехами",
+    "taste": 0.95,
+    "price_bonus": 4,
+    "color": "#b08a62",
+    "desc": "Бархатная текстура и ореховый вкус"
+  }, {
+    "id": "tkemale",
+    "name": "С ткемали",
+    "taste": 0.93,
+    "price_bonus": 3,
+    "color": "#8f2f45",
+    "desc": "Приятная кислинка"
+  }]
+}]
+flow_params = {
+  "choose_groups": [0, 1],
+  "add_sequence": [{
+    "id": "beans",
+    "name": "Фасоль",
+    "color": "#8f3b3b"
+  }, {
+    "id": "onion",
+    "name": "Лук",
+    "color": "#e9d7a8"
+  }, {
+    "id": "garlic",
+    "name": "Чеснок",
+    "color": "#f3ead7"
+  }, {
+    "id": "walnuts",
+    "name": "Орехи",
+    "color": "#b08a62"
+  }, {
+    "id": "greens",
+    "name": "Кинза",
+    "color": "#4f8f3a"
+  }],
+  "pot_title": "Лобио",
+  "action": "mash",
+  "action_goal": 12,
+  "action_text": "Потолките лобио толкушкой (12 нажатий)",
+  "liquid_color": "#7c3a2c",
+  "timer_total": 12,
+  "perfect_start": 5.5,
+  "perfect_end": 9,
+  "ok_start": 4,
+  "ok_end": 10.5
+}
+fun_fact = "Лобио едят не только ложкой: грузины любят зачерпывать его горячей мчади — кукурузной лепёшкой."

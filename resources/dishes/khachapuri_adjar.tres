@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="DishData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/dish_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "khachapuri_adjar"
+display_name = "Хачапури по-аджарски"
+description = "Лодочка из дрожжевого теста с расплавленным сыром, кусочком масла и яйцом. Руки пачкаются — пальчики оближешь!"
+icon_path = "res://art/dishes/khachapuri_adjar.png"
+flow_type = "hachapuri"
+unlock_level = 1
+base_price = 26
+cook_seconds = 12
+is_hearty = false
+drink_pairings = ["wine", "tarhunch"]
+ingredient_groups = [{
+  "id": "cheese",
+  "prompt": "Выберите сыр для хачапури",
+  "options": [{
+    "id": "imeruli",
+    "name": "Имеретинский сыр",
+    "taste": 0.82,
+    "price_bonus": 0,
+    "color": "#efe3bd",
+    "desc": "Мягкий, сливочный, нежный"
+  }, {
+    "id": "suluguni",
+    "name": "Сулугуни",
+    "taste": 0.9,
+    "price_bonus": 3,
+    "color": "#f3e2ae",
+    "desc": "Солоноватый и тянется нитями"
+  }, {
+    "id": "cheese_mix",
+    "name": "Смесь сыров",
+    "taste": 0.98,
+    "price_bonus": 6,
+    "color": "#f5d98a",
+    "desc": "Имеретинский + сулугуни: фирменный вкус"
+  }]
+}]
+flow_params = {
+  "shape": "boat",
+  "toppings": ["butter", "egg"],
+  "timer_total": 14,
+  "perfect_start": 7,
+  "perfect_end": 10.5,
+  "ok_start": 5.4,
+  "ok_end": 12.2
+}
+fun_fact = "Настоящее аджарское хачапури пекут в виде лодочки, а в центр разбивают яйцо и кладут масло."

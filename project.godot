@@ -1,0 +1,49 @@
+; Engine configuration file.
+; Игра «Хачапури Цицила» — уютный симулятор грузинского ресторана.
+; Godot 4.x, рендерер GL Compatibility (надёжен на слабых Android-устройствах).
+
+config_version=5
+
+[application]
+
+config/name="Хачапури Цицила"
+config/description="Уютный симулятор грузинского ресторана: готовьте хинкали, хачапури и другие блюда, зарабатывайте и превращайте забегаловку в роскошный ресторан."
+run/main_scene="res://scenes/menu.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.16, 0.1, 0.07, 1)
+boot_splash/show_image=true
+boot_splash/image="res://art/ui/splash.png"
+boot_splash/fullsize=false
+config/icon="res://art/icon.png"
+config/version="1.0.0"
+
+[autoload]
+
+DataRegistry="*res://scripts/autoload/data_registry.gd"
+GameState="*res://scripts/autoload/game_state.gd"
+AudioManager="*res://scripts/autoload/audio_manager.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=0
+window/energy_saving/keep_screen_on=true
+window/vsync/vsync_mode=1
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=false
+pointing/emulate_mouse_from_touch=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.12, 0.08, 0.06, 1)
+anti_aliasing/quality/msaa_2d=0

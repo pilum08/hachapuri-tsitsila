@@ -1,0 +1,33 @@
+# Godot 4
+.godot/
+*.translation
+export.cfg
+export_credentials.cfg
+
+# Android / Gradle
+.gradle/
+local.properties
+*.keystore
+*.jks
+*.apk
+*.aab
+
+# Build output and local tools (APK is attached to GitHub Releases)
+build/
+.tools/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log
+
+# Secrets
+.env
+*.secret
+secrets/
+
+# Python
+__pycache__/
+*.pyc

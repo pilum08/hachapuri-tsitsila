@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DrinkData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/drink_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "tarhunch"
+display_name = "Тархун"
+vessel_name = "высокий стакан"
+vessel_type = "tall_glass"
+liquid_color = Color(0.43, 0.68, 0.23, 1)
+base_price = 5
+icon_path = "res://art/drinks/tarhunch.png"
+description = "Зелёный лимонад на травах тархуна. Освежает после острого харчо и лобио."
+fun_fact = "Тархун — это травянистый лимонад, который в Грузии делают из травы огородного эстрагона."
