@@ -31,3 +31,14 @@ secrets/
 # Python
 __pycache__/
 *.pyc
+# Test / local logs
+*.bak
+tests_out.txt
+shots_out.txt
+check_out.txt
+export_out.txt
+pack_out.txt
+pack_run.txt
+cards_log.txt
+.pytest_cache/
+
