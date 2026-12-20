@@ -42,3 +42,7 @@ pack_run.txt
 cards_log.txt
 .pytest_cache/
 
+
+# Photoshop local logs
+photoshop_batch_log.txt
+art-source/photoshop/out/*.log
