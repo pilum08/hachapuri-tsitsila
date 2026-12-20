@@ -155,6 +155,12 @@ func _draw_hall_layers() -> void:
 	_tex("res://art/hall/door.png", Rect2(488, 205, 210, 300))
 	_tex("res://art/hall/curtains_%d.png" % lv_curt, Rect2(10, 70, 480, 400))
 	_tex("res://art/hall/chandelier_%d.png" % lv_chand, Rect2(610, 30, 300, 260))
+	# Виноградная лоза: на старте редкая, с каждым купленным уровнем декора — пышнее.
+	var decor_sum := lv_wall + lv_floor + lv_ceil + lv_curt + lv_chand + lv_furn
+	var lv_vine := 0
+	if decor_sum > 0:
+		lv_vine = clampi(int(ceil(float(decor_sum) / 7.0)), 1, 4)
+	_tex("res://art/hall/vine_%d.png" % lv_vine, Rect2(0, 0, 1280, 720))
 	_tex("res://art/hall/furniture_%d.png" % lv_furn, Rect2(55, 495, 660, 230))
 	# Вывеска с названием ресторана над входом
 	_tex("res://art/ui/sign_plank.png", Rect2(433, 140, 324, 78))

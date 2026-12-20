@@ -89,6 +89,8 @@ func _test_data() -> void:
 		_check(ResourceLoader.exists("res://art/guests/%s_neutral.png" % g.sprite_prefix), "спрайт гостя %s существует" % g.id)
 	for pose in ["sleep", "sit", "happy", "curious"]:
 		_check(ResourceLoader.exists("res://art/cat/cat_%s.png" % pose), "поза кошечки %s существует" % pose)
+	for lv in range(5):
+		_check(ResourceLoader.exists("res://art/hall/vine_%d.png" % lv), "лоза зала, уровень %d, существует" % lv)
 
 
 func _fake_order(dish_id: String, drink_id: String, wanted_group: String = "", wanted_id: String = "") -> Dictionary:
