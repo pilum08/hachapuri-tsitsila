@@ -64,7 +64,7 @@ func evaluate(order: Dictionary, cook_results: Array, drink_result: Dictionary, 
 					taste_sum += float(opt.get("taste", 0.8))
 					taste_count += 1
 					price += int(opt.get("price_bonus", 0))
-		var taste := (taste_sum / max(1, taste_count)) if taste_count > 0 else 0.7
+		var taste: float = (taste_sum / float(maxi(1, taste_count))) if taste_count > 0 else 0.7
 		if guest != null:
 			for cid in chosen_ids:
 				if guest.loved_ingredients.has(cid):
@@ -73,8 +73,8 @@ func evaluate(order: Dictionary, cook_results: Array, drink_result: Dictionary, 
 					taste -= 0.10
 		taste = clampf(taste, 0.0, 1.0)
 
-		var timing := clampf(float(cook.get("timing", 1.0)), 0.0, 1.0)
-		var precision := clampf(float(cook.get("precision", 1.0)), 0.0, 1.0)
+		var timing: float = clampf(float(cook.get("timing", 1.0)), 0.0, 1.0)
+		var precision: float = clampf(float(cook.get("precision", 1.0)), 0.0, 1.0)
 
 		sum_accuracy += accuracy
 		sum_taste += taste
@@ -98,7 +98,7 @@ func evaluate(order: Dictionary, cook_results: Array, drink_result: Dictionary, 
 			"wanted_matched": wanted_id == "" or choice_map.get(wanted_group, "") == wanted_id
 		})
 
-	var count := max(1, dishes_eval.size())
+	var count: int = maxi(1, dishes_eval.size())
 	var score_accuracy := sum_accuracy / count
 	var score_taste := sum_taste / count
 	var score_timing := sum_timing / count
@@ -116,8 +116,8 @@ func evaluate(order: Dictionary, cook_results: Array, drink_result: Dictionary, 
 		total_base += ordered_drink.base_price
 
 	# --- Скорость подачи ---
-	var patience_max := max(1.0, float(order.get("patience_max", 100.0)))
-	var patience_left := clampf(float(order.get("patience_left", 0.0)), 0.0, patience_max)
+	var patience_max: float = maxf(1.0, float(order.get("patience_max", 100.0)))
+	var patience_left: float = clampf(float(order.get("patience_left", 0.0)), 0.0, patience_max)
 	var speed_ratio := patience_left / patience_max
 	var score_speed := clampf((speed_ratio - 0.12) / 0.42, 0.0, 1.0)
 
@@ -220,6 +220,7 @@ func evaluate(order: Dictionary, cook_results: Array, drink_result: Dictionary, 
 		"served_drink_name": served_drink.display_name if served_drink != null else "—",
 		"pour_quality": pour_quality,
 		"guest_id": order.get("guest_id", ""),
+		"guest_name": guest.display_name if guest != null else "Гость",
 		"guest_comment": comment,
 		"notes": notes,
 		"wanted_total": wanted_total,

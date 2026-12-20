@@ -42,6 +42,8 @@ var last_guest_id: String = ""
 var active_order: Dictionary = {}
 ## Пока открыт магазин или книга рецептов, терпение гостя «замирает».
 var patience_frozen: bool = false
+## Короткое сообщение для зала после успешной подачи (не сохраняется).
+var pending_toast: Dictionary = {}
 
 
 func _ready() -> void:
@@ -135,6 +137,7 @@ func load_game() -> bool:
 			unlocked_dishes.append(did)
 	active_order = {}
 	patience_frozen = false
+	pending_toast = {}
 	state_changed.emit()
 	return true
 
@@ -154,6 +157,7 @@ func reset_progress(keep_name: bool = false) -> void:
 	last_guest_id = ""
 	active_order = {}
 	patience_frozen = false
+	pending_toast = {}
 	unlocked_dishes = []
 	for did in DataRegistry.get_dishes_unlocked_at(1):
 		unlocked_dishes.append(did)
@@ -471,6 +475,13 @@ func complete_order(eval_result: Dictionary) -> Dictionary:
 
 	active_order = {}
 	patience_frozen = false
+	pending_toast = {
+		"total": int(eval_result.get("total", 0)),
+		"bill": int(eval_result.get("bill", 0)),
+		"tip": int(eval_result.get("tip", 0)),
+		"stars": int(eval_result.get("stars", 1)),
+		"guest_name": str(eval_result.get("guest_name", ""))
+	}
 	eval_result["level_before"] = old_level
 	eval_result["level_after"] = new_level
 	eval_result["leveled_up"] = new_level > old_level
@@ -494,6 +505,8 @@ func guest_lost() -> void:
 
 func toggle_sound() -> bool:
 	sound_on = not sound_on
-	save_game()
+	# В главном меню сохранения ещё может не быть — не создаём его из-за звука.
+	if restaurant_name != "" and has_save():
+		save_game()
 	state_changed.emit()
 	return sound_on
