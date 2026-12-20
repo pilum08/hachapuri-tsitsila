@@ -10,3 +10,4 @@
 *.wav binary
 *.ttf binary
 *.apk binary
+*.psd filter=lfs diff=lfs merge=lfs -text

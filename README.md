@@ -24,8 +24,14 @@
 
 ### Текущий статус графики
 
-В игре сейчас используется первая рисованная версия графики (сгенерирована скриптами из `art-source/generator`).  
-В папке [art-source/style_lab](art-source/style_lab) лежат **примеры нового, полностью растрового кистевого стиля** (варианты А/Б/В: [style_A.png](art-source/style_lab/out/style_A.png), [style_B.png](art-source/style_lab/out/style_B.png), [style_C.png](art-source/style_lab/out/style_C.png)). Они отправлены на согласование; после утверждения варианта вся графика будет перерисована и APK пересобран.
+Сейчас в игре ещё используется первая версия графики. Идёт согласование нового **уникального стиля «Тифлисские открытки»**: тонкая сепийная линия, гладкие цветовые переходы без видимых мазков, тёплая книжная палитра, сдержанные (не карикатурные) пропорции персонажей, фактурная еда.
+
+Новая графика рисуется **только в Adobe Photoshop**: слои, выделения, обтравочные маски, градиенты и родные фильтры Photoshop. Скрипты-исходники и примеры для согласования лежат в [art-source/photoshop](art-source/photoshop).
+
+- Общий лист стиля: [example_day.png](art-source/photoshop/out/example_day.png), многослойный исходник [example_day.psd](art-source/photoshop/out/example_day.psd).
+- Крупные фрагменты: [персонажи](art-source/photoshop/out/example_day_characters.png), [зал и еда](art-source/photoshop/out/example_day_hall_food.png), [лица](art-source/photoshop/out/example_day_faces.png).
+
+После утверждения стиля вся графика игры будет перерисована в Photoshop, подключена в проект, проверена скриншотами и APK пересобран.
 
 ## Блюда и открытие
 
@@ -72,7 +78,7 @@ audio/                   28 WAV-файлов (24 звука, 3 цикла + му
 fonts/                   Neucha, Russo One (OFL) + тексты лицензий
 tests/                   test_runner — автотесты; screenshot_runner — скриншоты
 tools/                   build_apk.ps1, publish_github.ps1, setup_android_env.py
-art-source/              исходники графики: скрипты-генераторы, превью, скриншоты, style_lab
+art-source/              исходники графики в Adobe Photoshop (JSX-скрипты, PSD, PNG-примеры), скриншоты, генератор звука
 build/                   готовый APK (не коммитится в git)
 ```
 
@@ -121,7 +127,7 @@ flow_params = {
 | Debug-keystore | отсутствовал | Создан `.tools/keystores/debug.keystore` (alias `androiddebugkey`, пароль `android`) |
 | GitHub CLI | не было, авторизации нет | Скачан портативный `gh` в `.tools/gh/`; **в GitHub не выполнен вход** — публикацию нужно завершить после `gh auth login` |
 | Git | установлен | Локальный репозиторий создан, коммиты сделаны |
-| Paint.NET / Photoshop | установлены | Использовались скрипты растровой рисовки Python/Pillow/numpy (см. `art-source`), поэтому исходники — скрипты и PNG, а не .pdn/.psd |
+| Adobe Photoshop 2021 | установлен | Вся новая графика рисуется только в Photoshop; исходники — многослойные `.psd` и JSX-скрипты в `art-source/photoshop` |
 
 > Секреты и keystore в репозиторий не попадают: `.tools/`, `build/`, `*.keystore`, `*.jks`, `*.apk` в `.gitignore`.
 
