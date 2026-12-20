@@ -302,13 +302,17 @@ func _draw_option_card(rect: Rect2, opt: Dictionary, selected: bool, pressed: bo
 	if pressed and enabled:
 		rr = Rect2(rect.position + Vector2(0, 3), rect.size - Vector2(0, 3))
 	_round_rect(rr, bg, UiKit.GOLD if selected else UiKit.INK, 6 if selected else 5, 22, 2 if pressed else 6)
-	# цветной кружок-«ингредиент»
-	var sw := Color(str(opt.get("color", "#c8872e")))
-	var c := rr.position + Vector2(52, rr.size.y * 0.5)
-	draw_circle(c, 30, sw.darkened(0.2))
-	draw_circle(c, 27, sw)
-	draw_arc(c, 27, 0, TAU, 28, UiKit.INK, 4.0, true)
-	draw_circle(c + Vector2(-8, -9), 8, Color(1, 1, 1, 0.35))
+	# рисованная иконка ингредиента (или цветной кружок, если иконки нет)
+	var icon_path := DataRegistry.ingredient_icon_path(str(opt.get("name", "")))
+	if icon_path != "":
+		_tex_fit(icon_path, Rect2(rr.position.x + 14, rr.position.y + rr.size.y * 0.5 - 36, 72, 72))
+	else:
+		var sw := Color(str(opt.get("color", "#c8872e")))
+		var c := rr.position + Vector2(52, rr.size.y * 0.5)
+		draw_circle(c, 30, sw.darkened(0.2))
+		draw_circle(c, 27, sw)
+		draw_arc(c, 27, 0, TAU, 28, UiKit.INK, 4.0, true)
+		draw_circle(c + Vector2(-8, -9), 8, Color(1, 1, 1, 0.35))
 	# название и описание
 	_text(Rect2(rr.position.x + 96, rr.position.y + 8, rr.size.x - 108, 40), str(opt.get("name", "")), 31, UiKit.INK, HORIZONTAL_ALIGNMENT_LEFT, false, 0, UiKit.INK, 0.0)
 	_text(Rect2(rr.position.x + 96, rr.position.y + 46, rr.size.x - 108, 32), str(opt.get("desc", "")), 22, UiKit.INK_SOFT)
@@ -374,7 +378,8 @@ func _draw_timer_panel(panel: Rect2, elapsed: float, total: float, p_start: floa
 	# бегунок
 	var t_ratio := clampf(elapsed / total, 0.0, 1.0)
 	var nx := bar.position.x + bar.size.x * t_ratio
-	draw_line(Vector2(nx, bar.position.y - 16), Vector2(nx, bar.position.y + bar.size.y + 16), UiKit.INK, 7.0, true)
+	# Линия-указатель заканчивается на нижней границе шкалы и не перечёркивает подписи зон под ней.
+	draw_line(Vector2(nx, bar.position.y - 16), Vector2(nx, bar.position.y + bar.size.y + 2), UiKit.INK, 7.0, true)
 	draw_circle(Vector2(nx, bar.position.y - 18), 15, UiKit.CREAM)
 	draw_arc(Vector2(nx, bar.position.y - 18), 15, 0, TAU, 28, UiKit.INK, 5.0, true)
 	# крупный таймер

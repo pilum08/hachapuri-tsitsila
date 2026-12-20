@@ -373,6 +373,7 @@ func generate_order() -> Dictionary:
 			"dish_id": d.id,
 			"wanted_ingredient": "",
 			"wanted_ingredient_name": "",
+			"wanted_ingredient_caprice": "",
 			"wanted_group_id": "",
 			"wanted_group_prompt": ""
 		})
@@ -395,6 +396,7 @@ func generate_order() -> Dictionary:
 				order_dishes[idx]["wanted_group_id"] = str(group.get("id", ""))
 				order_dishes[idx]["wanted_ingredient"] = str(opt.get("id", ""))
 				order_dishes[idx]["wanted_ingredient_name"] = str(opt.get("name", ""))
+				order_dishes[idx]["wanted_ingredient_caprice"] = DataRegistry.caprice_phrase(str(opt.get("name", "")))
 				order_dishes[idx]["wanted_group_prompt"] = str(group.get("prompt", ""))
 				picky = true
 

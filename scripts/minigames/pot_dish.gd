@@ -356,9 +356,9 @@ func _draw_cauldron(cx: float, cy: float, half_w: float, t: float, with_fire: bo
 		for i in range(5):
 			var fx := cx - half_w * 0.56 + i * half_w * 0.28
 			var fh := 36.0 + 12.0 * sin(t * 8.5 + i * 1.1)
-			var flame := PackedVector2Array([Vector2(fx - 18, rim_y + half_h * 0.98), Vector2(fx - 7, rim_y + half_h * 0.98 - fh * 0.5), Vector2(fx, rim_y + half_h * 0.98 - fh), Vector2(fx + 8, rim_y + half_h * 0.98 - fh * 0.5), Vector2(fx + 18, rim_y + half_h * 0.98)])
-			draw_colored_polygon(flame, Color("#e8782e") if i % 2 == 0 else Color("#f2b13a"))
-			draw_circle(Vector2(fx, rim_y + half_h * 0.98 - 8), 8.0, Color("#ffe27a"))
+			var base_y := rim_y + half_h * 0.98 + 8.0
+			draw_circle(Vector2(fx, base_y - fh * 0.35), fh * 1.05, Color(0.95, 0.55, 0.22, 0.20))
+			_tex_fit("res://art/ui/flame.png", Rect2(fx - fh * 0.72, base_y - fh * 2.0, fh * 1.44, fh * 2.0))
 	# ручки
 	draw_arc(Vector2(cx - half_w - 6, rim_y + half_h * 0.3), 38, PI * 0.55, PI * 1.45, 14, UiKit.INK, 17.0, true)
 	draw_arc(Vector2(cx - half_w - 6, rim_y + half_h * 0.3), 38, PI * 0.55, PI * 1.45, 14, Color("#9a5a3a"), 11.0, true)
@@ -383,6 +383,8 @@ func _draw_cauldron(cx: float, cy: float, half_w: float, t: float, with_fire: bo
 	# обод
 	var rim_pts := _blob_points(Vector2(cx, rim_y), half_w, half_h * 0.29, 40, 0.0, 4)
 	_draw_closed_poly(rim_pts, Color("#a35a3c"), UiKit.INK, 5.5)
+	# рисованный глиняный котёл поверх геометрии
+	_tex_fit("res://art/ui/cauldron_overlay.png", Rect2(cx - 1.28 * half_w, cy - 0.36 * half_w, 2.56 * half_w, 0.88 * half_w))
 	var soup_pts := _blob_points(Vector2(cx, rim_y + 3), half_w - 24.0, half_h * 0.23, 40, 0.015, 5)
 	_draw_closed_poly(soup_pts, _liquid_color(), _liquid_color().darkened(0.35), 4.0)
 	# продукты, уже добавленные в котёл
@@ -395,9 +397,13 @@ func _draw_cauldron(cx: float, cy: float, half_w: float, t: float, with_fire: bo
 		var col := Color(str(it.get("color", "#e8c070")))
 		var ix := cx + (i - (added_count - 1) * 0.5) * (half_w * 0.36)
 		var iy := rim_y + 2.0 + (i % 2) * 8.0 + sin(t * 2.2 + i) * 3.0
-		draw_circle(Vector2(ix, iy), 15.0, col.darkened(0.25))
-		draw_circle(Vector2(ix, iy - 2), 12.0, col)
-		draw_arc(Vector2(ix, iy), 13.0, 0, TAU, 16, UiKit.INK, 3.0, true)
+		var icon_path := DataRegistry.ingredient_icon_path(str(it.get("name", "")))
+		if icon_path != "":
+			_tex_fit(icon_path, Rect2(ix - 18.0, iy - 20.0, 36.0, 36.0))
+		else:
+			draw_circle(Vector2(ix, iy), 15.0, col.darkened(0.25))
+			draw_circle(Vector2(ix, iy - 2), 12.0, col)
+			draw_arc(Vector2(ix, iy), 13.0, 0, TAU, 16, UiKit.INK, 3.0, true)
 	# пузыри и волны
 	for k in range(3):
 		draw_arc(Vector2(cx, rim_y + 4), half_w * (0.25 + k * 0.2), PI * 0.18, PI * 0.82, 10, Color(1, 1, 1, 0.25), 3.0, true)
@@ -456,8 +462,12 @@ func _draw_add() -> void:
 		_round_rect(r, bg, UiKit.GREEN if is_next else UiKit.INK, 5, 20, 4)
 		var it: Dictionary = _sequence[i]
 		var col := Color(str(it.get("color", "#e8c070")))
-		var ic := Vector2(r.position.x + 42, r.position.y + r.size.y * 0.5)
-		draw_circle(ic, 22, col.darkened(0.25)); draw_circle(ic, 19, col); draw_arc(ic, 19, 0, TAU, 20, UiKit.INK, 3.5, true)
+		var icon_path := DataRegistry.ingredient_icon_path(str(it.get("name", "")))
+		if icon_path != "":
+			_tex_fit(icon_path, Rect2(r.position.x + 14, r.position.y + r.size.y * 0.5 - 26, 56, 56))
+		else:
+			var ic := Vector2(r.position.x + 42, r.position.y + r.size.y * 0.5)
+			draw_circle(ic, 22, col.darkened(0.25)); draw_circle(ic, 19, col); draw_arc(ic, 19, 0, TAU, 20, UiKit.INK, 3.5, true)
 		_text(Rect2(r.position.x + 76, r.position.y + 8, 190, r.size.y - 16), "%d. %s" % [i + 1, str(it.get("name", ""))], 28, UiKit.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
 		if is_done:
 			draw_circle(Vector2(r.position.x + r.size.x - 42, r.position.y + r.size.y * 0.5), 18, UiKit.GREEN)
@@ -471,9 +481,14 @@ func _draw_add() -> void:
 	if _drag_index >= 0:
 		var it2: Dictionary = _sequence[_drag_index]
 		var col2 := Color(str(it2.get("color", "#e8c070")))
-		draw_circle(_drag_pos + Vector2(4, 8), 36, Color(0.15, 0.09, 0.06, 0.2))
-		draw_circle(_drag_pos, 34, col2.darkened(0.25)); draw_circle(_drag_pos, 29, col2)
-		draw_arc(_drag_pos, 29, 0, TAU, 24, UiKit.INK, 5.0, true)
+		var icon2 := DataRegistry.ingredient_icon_path(str(it2.get("name", "")))
+		if icon2 != "":
+			draw_circle(_drag_pos + Vector2(4, 8), 44, Color(0.15, 0.09, 0.06, 0.18))
+			_tex_fit(icon2, Rect2(_drag_pos.x - 46, _drag_pos.y - 46, 92, 92))
+		else:
+			draw_circle(_drag_pos + Vector2(4, 8), 36, Color(0.15, 0.09, 0.06, 0.2))
+			draw_circle(_drag_pos, 34, col2.darkened(0.25)); draw_circle(_drag_pos, 29, col2)
+			draw_arc(_drag_pos, 29, 0, TAU, 24, UiKit.INK, 5.0, true)
 		_text(Rect2(_drag_pos.x - 90, _drag_pos.y - 56, 180, 34), str(it2.get("name", "")), 24, UiKit.CREAM, HORIZONTAL_ALIGNMENT_CENTER, false, 4, UiKit.INK)
 
 

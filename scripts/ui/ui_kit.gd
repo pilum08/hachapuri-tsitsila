@@ -3,25 +3,25 @@ extends RefCounted
 ## Единый стиль интерфейса: шрифты с кириллицей, кнопки-«пряники», панели-«пергамент».
 ## Все экраны используют эти помощники, чтобы оформление было одинаковым.
 
-const INK := Color("#2d1b14")
-const INK_SOFT := Color("#5a3a2a")
-const CREAM := Color("#fff1d6")
-const PAPER := Color("#f7e6c4")
-const PAPER_DARK := Color("#e8d2a8")
-const ORANGE := Color("#e07a2e")
-const ORANGE_HOVER := Color("#f08b3c")
-const ORANGE_PRESSED := Color("#bd5f1c")
-const GREEN := Color("#5e8c3a")
-const GREEN_HOVER := Color("#70a049")
-const GREEN_PRESSED := Color("#48702a")
-const RED := Color("#b83a32")
-const RED_HOVER := Color("#cf4a40")
-const RED_PRESSED := Color("#942a24")
-const GOLD := Color("#e7b54a")
-const GOLD_LIGHT := Color("#ffe19a")
-const WINE := Color("#7b1e2b")
-const WINE_DARK := Color("#4a121c")
-const TEAL := Color("#3f7c78")
+const INK := Color("#3a2118")
+const INK_SOFT := Color("#5c3b2a")
+const CREAM := Color("#f7e6c8")
+const PAPER := Color("#f2d6b3")
+const PAPER_DARK := Color("#e2c195")
+const ORANGE := Color("#d57432")
+const ORANGE_HOVER := Color("#e88a48")
+const ORANGE_PRESSED := Color("#b25523")
+const GREEN := Color("#6f7f36")
+const GREEN_HOVER := Color("#859646")
+const GREEN_PRESSED := Color("#566429")
+const RED := Color("#b23a26")
+const RED_HOVER := Color("#c64a33")
+const RED_PRESSED := Color("#8e2c1c")
+const GOLD := Color("#d9a441")
+const GOLD_LIGHT := Color("#f4d68c")
+const WINE := Color("#7a1e1b")
+const WINE_DARK := Color("#4f1415")
+const TEAL := Color("#3f6b62")
 const DIM := Color(0.08, 0.05, 0.035, 0.72)
 
 static var _theme: Theme = null
@@ -142,6 +142,24 @@ static func get_theme() -> Theme:
 
 static func apply_theme(root: Control) -> void:
 	root.theme = get_theme()
+	# Тонкий слой бумажного зерна поверх всего интерфейса: панели, кнопки и шкалы
+	# выглядят как бумага, но чтение текста не страдает.
+	if not root.has_meta("_paper_skin"):
+		root.set_meta("_paper_skin", true)
+		var grain_tex := texture("res://art/ui/paper_grain.png")
+		if grain_tex != null:
+			var layer := CanvasLayer.new()
+			layer.name = "PaperGrainOverlay"
+			layer.layer = 60
+			var grain := TextureRect.new()
+			grain.texture = grain_tex
+			grain.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+			grain.stretch_mode = TextureRect.STRETCH_TILE
+			grain.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			grain.modulate = Color(1.0, 1.0, 1.0, 0.16)
+			layer.add_child(grain)
+			root.add_child(layer)
+			grain.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 
 static func make_button(text: String, color: Color = ORANGE, font_size: int = 30, min_size: Vector2 = Vector2(220, 64), icon_path: String = "") -> Button:

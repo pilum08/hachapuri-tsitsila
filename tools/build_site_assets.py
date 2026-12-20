@@ -31,6 +31,8 @@ screen_map = {
     "upgrade": "07_upgrade_shop.png",
     "khinkali-timer": "17_khinkali_timer.png",
     "kitchen-intro": "09_kitchen_intro.png",
+    "hachapuri-bake": "23_hachapuri_bake.png",
+    "kharcho-add": "27_kharcho_add.png",
 }
 for key, fn in screen_map.items():
     im = Image.open(SHOTS / fn).convert("RGB")
@@ -44,9 +46,11 @@ for did in ["wine", "chacha", "tarhunch"]:
 for gid in ["gia", "tamara", "luka", "nino", "badri", "manana"]:
     Image.open(ROOT / "art" / "guests" / (gid + "_happy.png")).convert("RGBA").resize((288, 360), Image.LANCZOS).save(A / "guests" / (gid + ".webp"), "WEBP", quality=83, method=6)
 Image.open(ROOT / "art" / "cat" / "cat_happy.png").convert("RGBA").resize((300, 273), Image.LANCZOS).save(A / "img" / "cat-happy.webp", "WEBP", quality=84, method=6)
-ex = Image.open(ROOT / "art-source" / "photoshop" / "out" / "example_one.png").convert("RGB")
-ex.resize((1400, 933), Image.LANCZOS).save(A / "img" / "style-art.webp", "WEBP", quality=82, method=6)
-ex.resize((800, 533), Image.LANCZOS).save(A / "img" / "style-art-800.webp", "WEBP", quality=80, method=6)
+style_sheet = Image.open(ROOT / "art-source" / "preview" / "preview_sheet.jpg").convert("RGB")
+style_canvas = Image.new("RGB", (1400, 933), (244, 227, 203))
+style_canvas.paste(style_sheet.resize((1185, 933), Image.LANCZOS), ((1400 - 1185) // 2, 0))
+style_canvas.save(A / "img" / "style-art.webp", "WEBP", quality=86, method=6)
+style_canvas.resize((800, 533), Image.LANCZOS).save(A / "img" / "style-art-800.webp", "WEBP", quality=84, method=6)
 
 icon = Image.open(ROOT / "art" / "icon.png").convert("RGBA")
 for size, name in [(32, "favicon-32.png"), (48, "favicon-48.png"), (180, "apple-touch-icon.png"), (192, "icon-192.png"), (512, "icon-512.png")]:

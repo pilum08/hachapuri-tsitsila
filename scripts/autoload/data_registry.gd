@@ -14,6 +14,94 @@ var decor_items: Array[DecorItemData] = []
 var decor_categories: Array = []
 var decor_categories_by_id: Dictionary = {}
 
+## Формы для каприза «с ...»: винительный/творительный падеж для каждого ингредиента.
+const INGREDIENT_CAPRICE := {
+	"Имеретинский сыр": "с имеретинским сыром",
+	"Сулугуни": "с сулугуни",
+	"Смесь сыров": "со смесью сыров",
+	"Говядина": "с говядиной",
+	"Баранина": "с бараниной",
+	"Умеренно острый": "с умеренно острым",
+	"Острый с перцем": "с острым перцем",
+	"По-мегрельски, с орехами": "по-мегрельски, с орехами",
+	"Говядина со свининой": "с говядиной и свининой",
+	"Сыр": "с сыром",
+	"Грибы": "с грибами",
+	"Красная фасоль": "с красной фасолью",
+	"Стручковая фасоль": "со стручковой фасолью",
+	"С луком и кинзой": "с луком и кинзой",
+	"С грецкими орехами": "с грецкими орехами",
+	"С ткемали": "с ткемали",
+	"Шпинат": "со шпинатом",
+	"Свёкла": "со свёклой",
+	"Баклажан": "с баклажаном",
+	"Грецкий орех": "с грецким орехом",
+	"Лесной орех": "с лесным орехом",
+}
+
+
+## Иконки ингредиентов: имя варианта -> имя файла в art/ui_icons/ingredients/.
+const INGREDIENT_ICONS := {
+	"Имеретинский сыр": "imeruli_cheese",
+	"Сулугуни": "suluguni",
+	"Смесь сыров": "cheese_mix",
+	"Говядина": "beef",
+	"Баранина": "lamb",
+	"Умеренно острый": "mild",
+	"Острый с перцем": "hot",
+	"По-мегрельски, с орехами": "megrel",
+	"Говядина со свининой": "pork_beef",
+	"Сыр": "cheese",
+	"Грибы": "mushrooms",
+	"Красная фасоль": "red_beans",
+	"Стручковая фасоль": "green_beans",
+	"С луком и кинзой": "onion_cilantro",
+	"С грецкими орехами": "walnuts",
+	"С ткемали": "tkemale",
+	"Шпинат": "spinach",
+	"Свёкла": "beet",
+	"Баклажан": "eggplant",
+	"Грецкий орех": "walnut",
+	"Лесной орех": "hazelnuts",
+	"Мясо": "beef",
+	"Рис": "rice",
+	"Лук": "onion",
+	"Ткемали": "tkemale",
+	"Зелень": "greens",
+	"Кинза": "greens",
+	"Чеснок": "garlic",
+	"Фасоль": "red_beans",
+	"Орехи": "walnuts",
+	"Масло": "butter",
+	"Яйцо": "egg",
+	"Гранат": "pomegranate",
+	"Зёрна граната": "pomegranate",
+}
+
+
+func ingredient_icon_path(name: String) -> String:
+	var slug: String = str(INGREDIENT_ICONS.get(name.strip_edges(), ""))
+	if slug == "":
+		return ""
+	var path := "res://art/ui_icons/ingredients/%s.png" % slug
+	return path if ResourceLoader.exists(path) else ""
+
+
+func has_caprice_phrase(name: String) -> bool:
+	return INGREDIENT_CAPRICE.has(name.strip_edges())
+
+
+func caprice_phrase(name: String) -> String:
+	var key := name.strip_edges()
+	if INGREDIENT_CAPRICE.has(key):
+		return str(INGREDIENT_CAPRICE[key])
+	if key == "":
+		return ""
+	var lower := key.substr(0, 1).to_lower() + key.substr(1)
+	if lower.begins_with("с ") or lower.begins_with("со ") or lower.begins_with("по-"):
+		return lower
+	return "с " + lower
+
 
 func _ready() -> void:
 	load_all()

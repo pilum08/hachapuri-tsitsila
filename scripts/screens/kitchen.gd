@@ -167,7 +167,10 @@ func _show_intro() -> void:
 		v.add_child(sub)
 		var wanted := str(item.get("wanted_ingredient_name", ""))
 		if wanted != "":
-			var cap := _wrap_label("Каприз гостя: приготовить с ингредиентом «%s»!" % wanted, 25, UiKit.WINE, true)
+			var want_phrase := str(item.get("wanted_ingredient_caprice", ""))
+			if want_phrase == "":
+				want_phrase = DataRegistry.caprice_phrase(wanted)
+			var cap := _wrap_label("Каприз гостя: %s!" % want_phrase, 25, UiKit.WINE, true)
 			v.add_child(cap)
 		else:
 			var names: Array = []
@@ -351,8 +354,11 @@ func _show_serve_summary() -> void:
 		v.add_child(_wrap_label("Состав: " + (", ".join(chosen) if not chosen.is_empty() else "по-нашему"), 23, UiKit.INK_SOFT))
 		var wanted := str(item.get("wanted_ingredient_name", ""))
 		if wanted != "":
+			var want_phrase := str(item.get("wanted_ingredient_caprice", ""))
+			if want_phrase == "":
+				want_phrase = DataRegistry.caprice_phrase(wanted)
 			var has_wanted: bool = res.get("choice_map", {}).get(str(item.get("wanted_group_id", "")), "") == str(item.get("wanted_ingredient", ""))
-			var cap_txt := "Каприз гостя (с %s): %s" % [wanted, "выполнен!" if has_wanted else "ОЙ, не угадали!"]
+			var cap_txt := "Каприз гостя (%s): %s" % [want_phrase, "выполнен!" if has_wanted else "ОЙ, не угадали!"]
 			v.add_child(UiKit.make_label(cap_txt, 23, Color("#3f7a2e") if has_wanted else UiKit.RED, true))
 	# Напиток
 	var drink: DrinkData = DataRegistry.get_drink(str(_drink_result.get("drink_id", "")))

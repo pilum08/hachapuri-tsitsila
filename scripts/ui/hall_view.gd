@@ -9,7 +9,7 @@ signal cat_tapped
 
 const DW := 1280.0
 const DH := 720.0
-const GUEST_RECT := Rect2(874, 310, 272, 342)
+const GUEST_RECT := Rect2(884, 360, 236, 295)
 const CAT_RECT := Rect2(284, 270, 156, 140)
 const BUBBLE_X := 766.0
 const BUBBLE_Y := 78.0
@@ -155,6 +155,12 @@ func _draw_hall_layers() -> void:
 	_tex("res://art/hall/door.png", Rect2(488, 205, 210, 300))
 	_tex("res://art/hall/curtains_%d.png" % lv_curt, Rect2(10, 70, 480, 400))
 	_tex("res://art/hall/chandelier_%d.png" % lv_chand, Rect2(610, 30, 300, 260))
+	# Виноградная лоза: на старте редкая, с каждым купленным уровнем декора — пышнее.
+	var decor_sum := lv_wall + lv_floor + lv_ceil + lv_curt + lv_chand + lv_furn
+	var lv_vine := 0
+	if decor_sum > 0:
+		lv_vine = clampi(int(ceil(float(decor_sum) / 7.0)), 1, 4)
+	_tex("res://art/hall/vine_%d.png" % lv_vine, Rect2(0, 0, 1280, 720))
 	_tex("res://art/hall/furniture_%d.png" % lv_furn, Rect2(55, 495, 660, 230))
 	# Вывеска с названием ресторана над входом
 	_tex("res://art/ui/sign_plank.png", Rect2(433, 140, 324, 78))
@@ -190,7 +196,10 @@ func _draw_cat() -> void:
 	# «мур-р-р» при поглаживании
 	if _cat_react_timer > 0.0 and _cat_pose != "sleep":
 		var txt := "мр-р-р…" if _cat_pose == "happy" else "мяу!"
-		_text(Rect2(300, 250, 140, 30), txt, 24, Color("#fff4dc"), HORIZONTAL_ALIGNMENT_CENTER, false, 4, UiKit.INK)
+		# Реплика — в облачке под окном, чтобы не перекрывать стекло.
+		var speech := Rect2(280, 444, 168, 34)
+		draw_style_box(UiKit.make_stylebox(Color("#fff6e2"), UiKit.INK, 4, 14, 3, 0, 0), speech)
+		_text(speech, txt, 24, UiKit.INK, HORIZONTAL_ALIGNMENT_CENTER, false, 0, UiKit.INK)
 
 
 func _bubble_rows() -> Array:
@@ -199,10 +208,14 @@ func _bubble_rows() -> Array:
 	for item in dishes:
 		var dish: DishData = DataRegistry.get_dish(str(item.get("dish_id", "")))
 		if dish != null:
+			var wanted_name := str(item.get("wanted_ingredient_name", ""))
+			var cap_phrase := str(item.get("wanted_ingredient_caprice", ""))
+			if cap_phrase == "" and wanted_name != "":
+				cap_phrase = DataRegistry.caprice_phrase(wanted_name)
 			rows.append({
 				"icon": dish.icon_path,
 				"name": dish.display_name,
-				"note": ("каприз: с " + _lower_first(str(item.get("wanted_ingredient_name", "")))) if str(item.get("wanted_ingredient_name", "")) != "" else ""
+				"note": ("каприз: " + cap_phrase) if wanted_name != "" else ""
 			})
 	var drink: DrinkData = DataRegistry.get_drink(str(GameState.active_order.get("drink_id", "")))
 	if drink != null:
@@ -218,7 +231,8 @@ func _lower_first(s: String) -> String:
 
 func _bubble_height() -> float:
 	var rows := _bubble_rows()
-	return 50.0 + rows.size() * 52.0
+	# Нижний отступ больше, чтобы длинная строка «напиток • ...» не упиралась в край пузыря.
+	return 60.0 + rows.size() * 54.0
 
 
 func _draw_guest_zone() -> void:
@@ -264,7 +278,7 @@ func _draw_guest_zone() -> void:
 	# строки заказа
 	for i in range(rows.size()):
 		var row: Dictionary = rows[i]
-		var ry := bubble.position.y + 44.0 + i * 52.0
+		var ry := bubble.position.y + 44.0 + i * 54.0
 		_tex_fit(row["icon"], Rect2(bubble.position.x + 16, ry, 48, 48))
 		var note := str(row.get("note", ""))
 		if note != "":
