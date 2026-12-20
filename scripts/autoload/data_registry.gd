@@ -14,6 +14,47 @@ var decor_items: Array[DecorItemData] = []
 var decor_categories: Array = []
 var decor_categories_by_id: Dictionary = {}
 
+## Формы для каприза «с ...»: винительный/творительный падеж для каждого ингредиента.
+const INGREDIENT_CAPRICE := {
+	"Имеретинский сыр": "с имеретинским сыром",
+	"Сулугуни": "с сулугуни",
+	"Смесь сыров": "со смесью сыров",
+	"Говядина": "с говядиной",
+	"Баранина": "с бараниной",
+	"Умеренно острый": "с умеренно острым",
+	"Острый с перцем": "с острым перцем",
+	"По-мегрельски, с орехами": "по-мегрельски, с орехами",
+	"Говядина со свининой": "с говядиной и свининой",
+	"Сыр": "с сыром",
+	"Грибы": "с грибами",
+	"Красная фасоль": "с красной фасолью",
+	"Стручковая фасоль": "со стручковой фасолью",
+	"С луком и кинзой": "с луком и кинзой",
+	"С грецкими орехами": "с грецкими орехами",
+	"С ткемали": "с ткемали",
+	"Шпинат": "со шпинатом",
+	"Свёкла": "со свёклой",
+	"Баклажан": "с баклажаном",
+	"Грецкий орех": "с грецким орехом",
+	"Лесной орех": "с лесным орехом",
+}
+
+
+func has_caprice_phrase(name: String) -> bool:
+	return INGREDIENT_CAPRICE.has(name.strip_edges())
+
+
+func caprice_phrase(name: String) -> String:
+	var key := name.strip_edges()
+	if INGREDIENT_CAPRICE.has(key):
+		return str(INGREDIENT_CAPRICE[key])
+	if key == "":
+		return ""
+	var lower := key.substr(0, 1).to_lower() + key.substr(1)
+	if lower.begins_with("с ") or lower.begins_with("со ") or lower.begins_with("по-"):
+		return lower
+	return "с " + lower
+
 
 func _ready() -> void:
 	load_all()

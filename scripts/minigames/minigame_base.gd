@@ -374,7 +374,8 @@ func _draw_timer_panel(panel: Rect2, elapsed: float, total: float, p_start: floa
 	# бегунок
 	var t_ratio := clampf(elapsed / total, 0.0, 1.0)
 	var nx := bar.position.x + bar.size.x * t_ratio
-	draw_line(Vector2(nx, bar.position.y - 16), Vector2(nx, bar.position.y + bar.size.y + 16), UiKit.INK, 7.0, true)
+	# Линия-указатель заканчивается на нижней границе шкалы и не перечёркивает подписи зон под ней.
+	draw_line(Vector2(nx, bar.position.y - 16), Vector2(nx, bar.position.y + bar.size.y + 2), UiKit.INK, 7.0, true)
 	draw_circle(Vector2(nx, bar.position.y - 18), 15, UiKit.CREAM)
 	draw_arc(Vector2(nx, bar.position.y - 18), 15, 0, TAU, 28, UiKit.INK, 5.0, true)
 	# крупный таймер

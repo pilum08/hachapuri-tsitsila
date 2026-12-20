@@ -58,6 +58,15 @@ func _test_data() -> void:
 		_check(not d.ingredient_groups.is_empty(), "у блюда %s есть выбор ингредиентов" % d.id)
 		flow_counts[d.flow_type] = int(flow_counts.get(d.flow_type, 0)) + 1
 	_check(flow_counts.has("khinkali") and flow_counts.has("hachapuri"), "обязательные хинкали и хачапури на месте")
+	# Капризы: творительный падеж для каждого ингредиента
+	_check(DataRegistry.caprice_phrase("Баранина") == "с бараниной", "каприз с бараниной: правильная форма")
+	var unknown_cap: Array = []
+	for d in DataRegistry.dishes:
+		for g in d.ingredient_groups:
+			for opt in g.get("options", []):
+				if not DataRegistry.has_caprice_phrase(str(opt.get("name", ""))):
+					unknown_cap.append(str(opt.get("name", "")))
+	_check(unknown_cap.is_empty(), "для всех ингредиентов есть форма каприза (нет: %s)" % ", ".join(unknown_cap))
 	for drink in DataRegistry.drinks:
 		_check(ResourceLoader.exists(drink.icon_path), "иконка напитка %s существует" % drink.id)
 		_check(drink.vessel_type in ["wine_glass", "shot", "tall_glass"], "сосуд напитка %s корректен" % drink.id)

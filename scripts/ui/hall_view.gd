@@ -199,10 +199,14 @@ func _bubble_rows() -> Array:
 	for item in dishes:
 		var dish: DishData = DataRegistry.get_dish(str(item.get("dish_id", "")))
 		if dish != null:
+			var wanted_name := str(item.get("wanted_ingredient_name", ""))
+			var cap_phrase := str(item.get("wanted_ingredient_caprice", ""))
+			if cap_phrase == "" and wanted_name != "":
+				cap_phrase = DataRegistry.caprice_phrase(wanted_name)
 			rows.append({
 				"icon": dish.icon_path,
 				"name": dish.display_name,
-				"note": ("каприз: с " + _lower_first(str(item.get("wanted_ingredient_name", "")))) if str(item.get("wanted_ingredient_name", "")) != "" else ""
+				"note": ("каприз: " + cap_phrase) if wanted_name != "" else ""
 			})
 	var drink: DrinkData = DataRegistry.get_drink(str(GameState.active_order.get("drink_id", "")))
 	if drink != null:
@@ -218,7 +222,8 @@ func _lower_first(s: String) -> String:
 
 func _bubble_height() -> float:
 	var rows := _bubble_rows()
-	return 50.0 + rows.size() * 52.0
+	# Нижний отступ больше, чтобы длинная строка «напиток • ...» не упиралась в край пузыря.
+	return 60.0 + rows.size() * 54.0
 
 
 func _draw_guest_zone() -> void:
@@ -264,7 +269,7 @@ func _draw_guest_zone() -> void:
 	# строки заказа
 	for i in range(rows.size()):
 		var row: Dictionary = rows[i]
-		var ry := bubble.position.y + 44.0 + i * 52.0
+		var ry := bubble.position.y + 44.0 + i * 54.0
 		_tex_fit(row["icon"], Rect2(bubble.position.x + 16, ry, 48, 48))
 		var note := str(row.get("note", ""))
 		if note != "":
