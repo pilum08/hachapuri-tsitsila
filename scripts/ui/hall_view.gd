@@ -190,7 +190,10 @@ func _draw_cat() -> void:
 	# «мур-р-р» при поглаживании
 	if _cat_react_timer > 0.0 and _cat_pose != "sleep":
 		var txt := "мр-р-р…" if _cat_pose == "happy" else "мяу!"
-		_text(Rect2(300, 250, 140, 30), txt, 24, Color("#fff4dc"), HORIZONTAL_ALIGNMENT_CENTER, false, 4, UiKit.INK)
+		# Реплика — в облачке под окном, чтобы не перекрывать стекло.
+		var speech := Rect2(280, 444, 168, 34)
+		draw_style_box(UiKit.make_stylebox(Color("#fff6e2"), UiKit.INK, 4, 14, 3, 0, 0), speech)
+		_text(speech, txt, 24, UiKit.INK, HORIZONTAL_ALIGNMENT_CENTER, false, 0, UiKit.INK)
 
 
 func _bubble_rows() -> Array:

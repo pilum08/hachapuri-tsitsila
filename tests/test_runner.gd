@@ -67,6 +67,14 @@ func _test_data() -> void:
 				if not DataRegistry.has_caprice_phrase(str(opt.get("name", ""))):
 					unknown_cap.append(str(opt.get("name", "")))
 	_check(unknown_cap.is_empty(), "для всех ингредиентов есть форма каприза (нет: %s)" % ", ".join(unknown_cap))
+	var unknown_icons: Array = []
+	for d in DataRegistry.dishes:
+		for g in d.ingredient_groups:
+			for opt in g.get("options", []):
+				var ip := DataRegistry.ingredient_icon_path(str(opt.get("name", "")))
+				if ip == "" or not ResourceLoader.exists(ip):
+					unknown_icons.append(str(opt.get("name", "")))
+	_check(unknown_icons.is_empty(), "у всех ингредиентов есть рисованная иконка (нет: %s)" % ", ".join(unknown_icons))
 	for drink in DataRegistry.drinks:
 		_check(ResourceLoader.exists(drink.icon_path), "иконка напитка %s существует" % drink.id)
 		_check(drink.vessel_type in ["wine_glass", "shot", "tall_glass"], "сосуд напитка %s корректен" % drink.id)

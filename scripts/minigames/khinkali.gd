@@ -631,10 +631,14 @@ func _draw_compact_option(rect: Rect2, opt: Dictionary, selected: bool, pressed:
 	if pressed:
 		bg = bg.darkened(0.07)
 	_round_rect(rect, bg, UiKit.GOLD if selected else UiKit.INK, 6 if selected else 5, 20, 2 if pressed else 5)
-	var sw := Color(str(opt.get("color", "#c8872e")))
-	var c := rect.position + Vector2(34, 40)
-	draw_circle(c, 22, sw.darkened(0.2)); draw_circle(c, 19, sw); draw_arc(c, 19, 0, TAU, 24, UiKit.INK, 4.0, true)
-	draw_circle(c + Vector2(-5, -6), 5, Color(1, 1, 1, 0.35))
+	var icon_path := DataRegistry.ingredient_icon_path(str(opt.get("name", "")))
+	if icon_path != "":
+		_tex_fit(icon_path, Rect2(rect.position.x + 7, rect.position.y + 9, 52, 52))
+	else:
+		var sw := Color(str(opt.get("color", "#c8872e")))
+		var c := rect.position + Vector2(34, 40)
+		draw_circle(c, 22, sw.darkened(0.2)); draw_circle(c, 19, sw); draw_arc(c, 19, 0, TAU, 24, UiKit.INK, 4.0, true)
+		draw_circle(c + Vector2(-5, -6), 5, Color(1, 1, 1, 0.35))
 	var f := UiKit.font_body()
 	var name_x := rect.position.x + 64
 	var name_w := rect.size.x - 74

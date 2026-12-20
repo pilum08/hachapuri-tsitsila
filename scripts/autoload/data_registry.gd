@@ -40,6 +40,40 @@ const INGREDIENT_CAPRICE := {
 }
 
 
+## Иконки ингредиентов: имя варианта -> имя файла в art/ui_icons/ingredients/.
+const INGREDIENT_ICONS := {
+	"Имеретинский сыр": "imeruli_cheese",
+	"Сулугуни": "suluguni",
+	"Смесь сыров": "cheese_mix",
+	"Говядина": "beef",
+	"Баранина": "lamb",
+	"Умеренно острый": "mild",
+	"Острый с перцем": "hot",
+	"По-мегрельски, с орехами": "megrel",
+	"Говядина со свининой": "pork_beef",
+	"Сыр": "cheese",
+	"Грибы": "mushrooms",
+	"Красная фасоль": "red_beans",
+	"Стручковая фасоль": "green_beans",
+	"С луком и кинзой": "onion_cilantro",
+	"С грецкими орехами": "walnuts",
+	"С ткемали": "tkemale",
+	"Шпинат": "spinach",
+	"Свёкла": "beet",
+	"Баклажан": "eggplant",
+	"Грецкий орех": "walnut",
+	"Лесной орех": "hazelnuts",
+}
+
+
+func ingredient_icon_path(name: String) -> String:
+	var slug: String = str(INGREDIENT_ICONS.get(name.strip_edges(), ""))
+	if slug == "":
+		return ""
+	var path := "res://art/ui_icons/ingredients/%s.png" % slug
+	return path if ResourceLoader.exists(path) else ""
+
+
 func has_caprice_phrase(name: String) -> bool:
 	return INGREDIENT_CAPRICE.has(name.strip_edges())
 
