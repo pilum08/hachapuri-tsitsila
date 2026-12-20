@@ -21,14 +21,14 @@ r=np.sqrt(((xx-w/2)/(w/2))**2+((yy-h/2)/(h/2))**2)
 vig=1-np.clip((r-0.55)/0.8,0,1)**1.4*0.35
 a=(a*vig[...,None]).astype(np.uint8)
 Image.fromarray(a,"RGB").save(R+"/art/ui/kitchen_bg.png")
-# ---------- splash 960x480: reference group art + title ----------
-ref=Image.open(R+"/art-source/reference/style.png").convert("RGB")
-small=ref.resize((960,640),Image.LANCZOS).crop((0,80,960,560))
-canvas=Image.new("RGBA",(960,480),(0,0,0,255)); canvas.paste(small,(0,0))
-# top gradient to make logo readable
+# ---------- splash 960x480: одобренный угол зала + логотип ----------
+hall=Image.open(R+"/art-source/preview/hall_corner.png").convert("RGB")
+# 2:1 crop из 1280x720
+crop=hall.crop((0,40,1280,680)).resize((960,480),Image.LANCZOS)
+canvas=Image.new("RGBA",(960,480),(0,0,0,255)); canvas.paste(crop,(0,0))
 overlay=Image.new("RGBA",(960,480),(0,0,0,0)); d=ImageDraw.Draw(overlay)
 for y in range(0,200):
-    alpha=int(170*(1-y/200)**1.2)
+    alpha=int(160*(1-y/200)**1.2)
     d.line([(0,y),(960,y)],fill=(30,15,10,alpha))
 canvas.alpha_composite(overlay)
 lg=Image.open(R+"/art/ui/title.png").convert("RGBA")

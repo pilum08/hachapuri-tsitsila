@@ -3,7 +3,7 @@
 Уютный 2D-симулятор грузинского ресторана на **Godot 4.7.2** (GDScript, рендерер **GL Compatibility**).  
 Игрок называет свой ресторан, принимает заказы, готовит грузинские блюда по этапам пальцем, наливает напитки, получает звёзды и деньги, а потом шаг за шагом превращает облезлую забегаловку в роскошный зал.
 
-**Страница игры:** <https://pilum08.github.io/hachapuri-tsitsila/> · **Скачать APK:** [v1.1.0, 72,6 МБ](https://github.com/pilum08/hachapuri-tsitsila/releases/download/v1.1.0/hachapuri-tsitsila.apk)
+**Страница игры:** <https://pilum08.github.io/hachapuri-tsitsila/> · **Скачать APK:** [v1.2.0, 73,3 МБ](https://github.com/pilum08/hachapuri-tsitsila/releases/download/v1.2.0/hachapuri-tsitsila.apk)
 
 ![Главное меню](art-source/screenshots/02_menu_main.png)
 ![Зал ресторана](art-source/screenshots/06_restaurant_luxury.png)
@@ -23,16 +23,18 @@
 - **Сохранение** в `user://hachapuri_tsitsila_save.json` (деньги, декор, блюда, название, уровень, звук).
 - **24 коротких звука, 3 цикла (кипение, налив, растирание) и фоновая музыка** — всего 28 WAV, процедурно сгенерированных; кнопка звука в меню и в зале.
 - **Управление только касанием/мышью:** крупные кнопки, адаптивная вёрстка, зафиксирована **альбомная ориентация**.
-- **Автотесты:** 221 проверка логики, мини-игр, сохранения и экранов.
+- **Автотесты:** 237 проверок логики, мини-игр, сохранения и экранов.
 
 ### Графика
 
-Вся игровая графика (79 PNG) перерисована в тёплом живописном «книжном» стиле: гуашь и масло, тёмно-коричневый контур, терракотово-охристая палитра, грузинский колорит. Согласованный образец стиля — [example_one.png](art-source/photoshop/out/example_one.png).
+В версии **v1.2.0** вся игровая графика приведена к единому стилю по референсу заказчика: плотный тёмно-коричневый живой контур, гуашево-акварельная фактура с бумажным зерном, тёплая охристо-терракотовая палитра и грузинский колорит. Гайд стиля — [art-source/STYLE.md](art-source/STYLE.md), референс — [art-source/reference/style.png](art-source/reference/style.png).
 
-- 6 гостей × 3 настроения, кошечка Цицила в 4 позах, 6 блюд, 3 напитка, 6 категорий декора × 5 уровней, окно, дверь, два фоновых экрана, логотип, заставка, 7 UI-иконок и иконка приложения.
-- Хинкали — сливочно-белые; на хачапури по-аджарски расплавленный сыр и **только один куриный желток**, без белка и масла.
-- Как сделано: исходные силуэты и композиции — собственная графика первой версии; итоговые иллюстрации получены локальным пайплайном Stable Diffusion 1.5 (img2img, DreamShaper 8 + LCM-LoRA, без внешних сервисов и ключей) и доработаны в Python/Pillow. Ранние исходники и образец стиля в Photoshop — в [art-source/photoshop](art-source/photoshop), скрипты, промпты и манифест — в [art-source/ai-pipeline](art-source/ai-pipeline).
-- Список всех 79 ассетов и фактические инструменты — в [ASSET_PLAN.md](art-source/photoshop/ASSET_PLAN.md) и [CREDITS.md](CREDITS.md); все экраны — в [art-source/screenshots](art-source/screenshots).
+- **Гости:** 6 персонажей × 3 настроения перерисованы как карикатуры с характерами — папаха и чоха с газырями у Гии, красный платок и очки у Тамары, кудри и рюкзак у Луки, пучок и бокал у Нино, жилет и усы у Бадри, шляпа с пером и веер у Мананы.
+- **Зал:** старт остался бедным и обшарпанным — тёплая штукатурка с потёками, трещинами и облупившейся краской, старое окно с видом на Тбилиси и крепость, редкая и тощая виноградная лоза, пластиковые стулья. С каждым купленным уровнем декора лоза становится всё пышнее (5 стадий, art/hall/vine_0…4.png), а 30 улучшений (6 категорий × 5 уровней) заметно преображают зал.
+- **Мини-игры:** рисованная печь с живым пламенем, чугунная кастрюля и глиняный котёл, хинкали с защипами, тесто и скалка; все ингредиенты в выборе, закладке и топпингах получили рисованные иконки (21 основная + рис, лук, чеснок, зелень, масло, яйцо, гранат).
+- **Интерфейс:** макет, размеры и читаемость сохранены; добавлены тёплая палитра, бумажное зерно общим слоем и тёмно-коричневые контуры.
+- **Как сделано:** гости, кошечка, иконки, окно с Тбилиси, обои, лоза, текстуры мини-игр и фактуры выполнены процедурными скриптами Python (Pillow/OpenCV) — исходники в [art-source/restyle](art-source/restyle). Одобренные в пробном пакете иллюстрации (фасад для меню, угол зала для фона кухни и заставки, тарелка хинкали) получены локальным Stable Diffusion 1.5 + IP-Adapter и доработаны скриптами — концепты и описание в [art-source/preview](art-source/preview). Часть старых слоёв зала сохранена и приведена к палитре скриптом [hall_finish.py](art-source/restyle/hall_finish.py). Пайплайн, промпты и Photoshop-исходники предыдущей версии — в [art-source/ai-pipeline](art-source/ai-pipeline) и [art-source/photoshop](art-source/photoshop).
+- Все 32 экрана — в [art-source/screenshots](art-source/screenshots); список ассетов, инструментов и лицензий — в [CREDITS.md](CREDITS.md).
 
 ## Блюда и открытие
 
@@ -79,7 +81,7 @@ audio/                   28 WAV-файлов (24 звука, 3 цикла + му
 fonts/                   Neucha, Russo One (OFL) + тексты лицензий
 tests/                   test_runner — автотесты; screenshot_runner — скриншоты
 tools/                   build_apk.ps1, publish_github.ps1, verify_release.ps1, build_site_assets.py, setup_android_env.py
-art-source/              исходники: ai-pipeline (скрипты, промпты, манифест), photoshop (ранние JSX/PSD и образец стиля), скриншоты, генератор звука
+art-source/              исходники: STYLE.md и референс, preview (одобренные концепты), restyle (генераторы v1.2.0), ai-pipeline и photoshop (прошлая версия), скриншоты, генератор звука
 docs/                    одностраничный сайт игры для GitHub Pages (HTML/CSS/JS, WebP-ассеты, шрифты, иконки)
 build/                   готовый APK (не коммитится в git)
 ```
@@ -109,7 +111,7 @@ flow_params = {
 ## Тесты и проверка
 
 ```powershell
-# Автотесты (221 проверка: данные, оценки, сохранение, все мини-игры, экраны, полный цикл кухни)
+# Автотесты (237 проверок: данные, оценки, сохранение, все мини-игры, экраны, полный цикл кухни)
 .tools\godot\Godot_v4.7.2-stable_win64_console.exe --headless --path . res://tests/test_runner.tscn --quit-after 900
 
 # Скриншоты всех экранов в art-source/screenshots (нужен реальный рендер, не --headless)
@@ -129,7 +131,7 @@ flow_params = {
 | Debug-keystore | отсутствовал | Создан `.tools/keystores/debug.keystore` (alias `androiddebugkey`, пароль `android`) |
 | GitHub CLI | не было | Скачан портативный `gh` в `.tools/gh/`; репозиторий и релизы опубликованы (используется сохранённый Windows Git Credential Manager; токен в файлы не записан) |
 | Git | установлен | Локальный репозиторий создан, коммиты сделаны |
-| Adobe Photoshop 2021 | установлен | Ранние исходники и образец стиля: многослойные `.psd` и JSX-скрипты в `art-source/photoshop`. Итоговая графика — локальный Stable Diffusion 1.5 img2img + Python/Pillow |
+| Adobe Photoshop 2021 | установлен | Ранние исходники прошлой версии: многослойные `.psd` и JSX-скрипты в `art-source/photoshop`. Графика v1.2.0 — процедурные скрипты Python (Pillow/OpenCV) и одобренные локальные SD 1.5 + IP-Adapter концепты фонов |
 
 > Секреты и keystore в репозиторий не попадают: `.tools/`, `build/`, `*.keystore`, `*.jks`, `*.apk` в `.gitignore`.
 
@@ -176,22 +178,23 @@ $aapt = ".tools/android-sdk/build-tools/36.0.0/aapt2.exe"
 & .tools/android-sdk/build-tools/36.0.0/apksigner.bat verify --verbose build/hachapuri-tsitsila.apk
 ```
 
-Ожидается: `package: com.tsitsila.hachapuri`, `application-label: Хачапури Цицила`, `minSdkVersion 24`, `targetSdkVersion 36`, `native-code: arm64-v8a armeabi-v7a`, подпись `Verifies`, `screenOrientation=0` (альбомная). В APK не попадают `art-source/`, `tests/`, `tools/`.
+Ожидается: `package: com.tsitsila.hachapuri`, `application-label: Хачапури Цицила`, `minSdkVersion 24`, `targetSdkVersion 36`, `native-code: arm64-v8a armeabi-v7a`, подпись `Verifies`, `screenOrientation=0` (альбомная). В APK не попадают `art-source/`, `tests/`, `tools/`, `docs/`.
 
 ## GitHub: репозиторий и релизы
 
 - Репозиторий: <https://github.com/pilum08/hachapuri-tsitsila> (публичный, ветка `main`).
 - Страница игры: <https://pilum08.github.io/hachapuri-tsitsila/> — GitHub Pages из папки [`docs/`](docs).
 - Релиз **v1.0.0** — первая версия с прежней графикой.
-- Релиз **v1.1.0** — полностью новая графика, обновлённые скриншоты и этот README. APK: [hachapuri-tsitsila.apk](https://github.com/pilum08/hachapuri-tsitsila/releases/download/v1.1.0/hachapuri-tsitsila.apk) (72,6 МБ).
+- Релиз **v1.1.0** — первая полностью перерисованная версия графики, обновлённые скриншоты и README. APK: [hachapuri-tsitsila.apk](https://github.com/pilum08/hachapuri-tsitsila/releases/download/v1.1.0/hachapuri-tsitsila.apk) (72,6 МБ).
+- Релиз **v1.2.0** — единый стиль по референсу: карикатурные гости, тбилисское окно, облупившаяся штукатурка и растущая виноградная лоза, 30 уровней зала, рисованные мини-игры и иконки всех ингредиентов, бумажная текстура интерфейса. APK: [hachapuri-tsitsila.apk](https://github.com/pilum08/hachapuri-tsitsila/releases/download/v1.2.0/hachapuri-tsitsila.apk) (73,3 МБ).
 
 APK в git не хранится (см. `.gitignore`). Сборка и публикация новой версии:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\build_apk.ps1
-git tag -a v1.1.0 -m "Хачапури Цицила v1.1.0"
+git tag -a v1.2.0 -m "Хачапури Цицила v1.2.0"
 git push origin main --tags
-gh release create v1.1.0 build\hachapuri-tsitsila.apk --title "Хачапури Цицила v1.1.0" --notes "Новая живописная графика, 79 обновлённых PNG."
+gh release create v1.2.0 build\hachapuri-tsitsila.apk --title "Хачапури Цицила v1.2.0" --notes "Единый стиль по референсу: гости, зал, окно с Тбилиси, лоза, мини-игры, иконки и бумажный интерфейс."
 ```
 
 Если `gh` не авторизован, используется сохранённый Windows Git Credential Manager: `git push` работает, а для `gh` токен можно взять из `git credential fill` и передать только через переменную окружения. Токены и keystore в репозиторий не попадают.
